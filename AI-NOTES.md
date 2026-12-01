@@ -45,7 +45,7 @@ the design decisions and anything that speeds up the next session.**
 
 ## Release checklist
 - Bump `VERSION` in `sw.js`; bump `?v=` on changed scripts in `index.html` and `fa.js?v=` in template pages.
-- Push to `main`, then run "Sync Aide copy" in danialmor/VERTEX Actions (or wait ~5–20 min).
+- AIDE is the sole source of truth: edit and publish application files only in `danialmor/AIDE` on `main`. Never edit `VERTEX/aide/` directly, including its `.aide-source` marker. The VERTEX "Sync Aide copy" GitHub Actions workflow alone copies the source into VERTEX; verify the marker and workflow result after publishing. The schedule requests every five minutes but GitHub may delay execution. Only VERTEX-owned release metadata and integration files may be maintained in VERTEX itself.
 
 ## 2026-11-22 (later)
 - Talmo theme is the approved default (light `talmo`, dark `talmo-night`); other themes selectable in Themes.
