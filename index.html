@@ -1806,16 +1806,63 @@ iframe.aide-tpl { border-radius: 0; }
 }
 
 
-/* smart tiles: list fills the card under the title; the number sits top-right */
-.ac-card:is([data-id=projects],[data-id=brief]) .ac-viz.ac-lista { display: grid !important; position: absolute; inset: 62px 14px 14px 14px !important; width: auto !important; height: auto !important; align-content: start; overflow: auto; scrollbar-width: none; }
-.ac-card:is([data-id=projects],[data-id=brief]) .ac-solochica, .ac-card:is([data-id=projects],[data-id=brief]) .ac-extra { display: none !important; }
-.ac-card:is([data-id=projects],[data-id=brief]) .ac-valor { top: 16px !important; bottom: auto !important; left: auto !important; right: 18px !important; text-align: right; }
-.ac-card:is([data-id=projects],[data-id=brief]) .ac-valor strong { font-size: 1.6rem !important; }
-.ac-card:is([data-id=projects],[data-id=brief]) .ac-etq { display: none; }
-.ac-card[data-id=brief] .ac-lista li { display: flex !important; white-space: normal; }
-.ac-card[data-id=brief] .ac-lista li span { white-space: normal; overflow: visible; }
-.ac-card:is([data-id=projects],[data-id=brief]) .ac-lista li:nth-child(n) { display: flex; }
-.ac-card[data-id=projects] .ac-lista li:nth-child(n) { display: block !important; }
+/* AIDE board: one isolated grid per tile; content is not positioned against
+   animated pixel coordinates. Size classes change only when the resize is committed. */
+.ac-card .ac-cara {
+  display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr);
+  grid-template-rows: minmax(0,.8fr) minmax(0,1fr); gap: 5px 8px;
+  padding: clamp(8px, 7cqw, 14px); direction: inherit;
+}
+.ac-card .ac-cab, .ac-card .ac-valor, .ac-card .ac-viz, .ac-card .ac-extra {
+  position: static; inset: auto; width: auto; height: auto;
+  min-width: 0; min-height: 0; margin: 0;
+}
+.ac-card .ac-cab { grid-area: 1 / 1; align-self: start; gap: 6px; overflow: hidden; }
+.ac-card .ac-tile { flex: 0 0 auto; width: clamp(24px, 23cqw, 36px); height: clamp(24px, 23cqw, 36px); }
+.ac-card .ac-tile svg { width: 65%; height: 65%; }
+.ac-card .ac-tit { display: none; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; margin: 0; font-size: clamp(12px, 5cqw, 17px); }
+.ac-card .ac-valor { grid-area: 2 / 1 / 3 / 3; align-self: end; padding-inline-end: 14px; gap: 3px; overflow: hidden; }
+.ac-card .ac-valor strong { font-size: clamp(13px, 13cqw, 32px); line-height: 1.1; min-width: 0; max-width: 100%; overflow: hidden; text-overflow: ellipsis; direction: ltr; unicode-bidi: isolate; text-align: start; }
+.ac-card .ac-etq { font-size: clamp(10px, 7.5cqw, 13px); line-height: 1.2; min-width: 0; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow-wrap: anywhere; }
+.ac-card .ac-viz { grid-area: 1 / 2; align-self: stretch; justify-self: stretch; overflow: hidden; place-items: center; }
+.ac-card .ac-viz svg { width: 100%; height: 100%; min-height: 0; min-width: 0; overflow: hidden; }
+.ac-card .ac-extra, .ac-card .ac-viz.ac-lista { display: none; }
+.ac-card .ac-viz.ac-solochica { display: grid; }
+.ac-card .ac-asa { z-index: 4; }
+.ac-card[data-tam="2x1"] .ac-cara, .ac-card[data-tam="2x2"] .ac-cara { padding: clamp(10px, 4cqw, 16px); }
+.ac-card[data-tam="2x1"] .ac-cab, .ac-card[data-tam="2x2"] .ac-cab { align-items: center; }
+.ac-card[data-tam="2x1"] .ac-tit, .ac-card[data-tam="2x2"] .ac-tit { display: block; }
+.ac-card[data-tam="2x1"] .ac-valor { grid-area: 2 / 1; padding-inline-end: 0; }
+.ac-card[data-tam="2x1"] .ac-viz { grid-area: 1 / 2 / 3 / 3; padding-block-end: 14px; }
+.ac-card[data-tam="2x1"] .ac-valor strong, .ac-card[data-tam="2x2"] .ac-valor strong { font-size: clamp(14px, 7cqw, 40px); }
+.ac-card[data-tam="2x1"] .ac-etq, .ac-card[data-tam="2x2"] .ac-etq { font-size: clamp(11px, 4cqw, 15px); }
+.ac-card[data-tam="2x2"] .ac-cara { grid-template-rows: auto auto minmax(0,1fr); }
+.ac-card[data-tam="2x2"] .ac-cab { grid-area: 1 / 1 / 2 / 3; }
+.ac-card[data-tam="2x2"] .ac-valor { grid-area: 2 / 1 / 3 / 3; align-self: start; padding: 0; }
+.ac-card[data-tam="2x2"] .ac-viz { grid-area: 3 / 1 / 4 / 3; padding-block-end: 14px; }
+.ac-card[data-tam="2x2"] .ac-extra { grid-area: 2 / 2; display: none; }
+.ac-card[data-tam="2x1"] .ac-viz.ac-lista, .ac-card[data-tam="2x2"] .ac-viz.ac-lista { display: grid; grid-template: none; grid-auto-rows: min-content; place-items: stretch; align-content: start; gap: 4px; }
+.ac-card[data-tam="2x1"] .ac-viz.ac-solochica, .ac-card[data-tam="2x2"] .ac-viz.ac-solochica { display: none; }
+.ac-card .ac-lista li { min-width: 0; padding: 4px 6px; font-size: clamp(10px, 4cqw, 13px); }
+.ac-card[data-tam="2x2"] .ac-lista li:nth-child(n) { display: flex; }
+.ac-card[data-tam="2x2"] .ac-viz.ac-lista { overflow: auto; pointer-events: auto; scrollbar-width: thin; }
+.ac-card[data-id=projects] .ac-lista li { display: block !important; }
+.ac-card[data-id=brief] .ac-lista li span { white-space: normal; overflow-wrap: anywhere; }
+.ac-card[data-tam="2x2"][data-id=projects] .sp-row { grid-template-columns: minmax(0,1fr) minmax(0,1fr) 30px 54px; }
+@container ac (max-width: 275px) {
+  .ac-card[data-tam="2x1"] .ac-tit { display: none; }
+  .ac-card[data-tam="2x1"] .ac-valor strong { font-size: clamp(13px, 6cqw, 23px); }
+  .ac-card[data-tam="2x2"] .sp-row { grid-template-columns: minmax(0,1fr) 30px 54px !important; }
+  .ac-card[data-tam="2x2"] .sp-row > :nth-child(2) { display: none; }
+}
+@container ac (min-width: 400px) {
+  .ac-card[data-tam="2x2"] .ac-valor { grid-column: 1; }
+  .ac-card[data-tam="2x2"] .ac-extra { display: flex; flex-wrap: wrap; align-content: start; justify-content: flex-end; gap: 4px; overflow: hidden; }
+  .ac-card[data-tam="2x2"] .ac-extra li { min-width: 0; max-width: 100%; overflow: hidden; text-overflow: ellipsis; font-size: 11px; }
+}
+.ac-card.is-redim .ac-medida { z-index: 55; }
+.ac-tablero.is-listo { transition: none; }
+.ac-hueco.is-resize-preview { z-index: 45; }
 
 /* tabs without a page title (owner's choice) */
 html[data-route="repeats"] .topbar h1, html[data-route="repeats"] .topbar .sub, html[data-route="roadmap"] .topbar h1, html[data-route="roadmap"] .topbar .sub, html[data-route="tpl-lunario"] .topbar h1, html[data-route="tpl-lunario"] .topbar .sub, html[data-route="tpl-epoca"] .topbar h1, html[data-route="tpl-epoca"] .topbar .sub, html[data-route="tpl-turno"] .topbar h1, html[data-route="tpl-turno"] .topbar .sub, html[data-route="tpl-estadia"] .topbar h1, html[data-route="tpl-estadia"] .topbar .sub, html[data-route="tpl-itinerario"] .topbar h1, html[data-route="tpl-itinerario"] .topbar .sub, html[data-route="tpl-recurrencia"] .topbar h1, html[data-route="tpl-recurrencia"] .topbar .sub, html[data-route="tpl-convite"] .topbar h1, html[data-route="tpl-convite"] .topbar .sub { display: none !important; }
@@ -4510,7 +4557,7 @@ window.AidePalettes = [{"id":"acomodo","name":"Acomodo","light":{"ac-crema":"#fa
   const CLAVES = ['1x1', '2x1', '2x2'];
   const COLORES = ['ac-coral', 'ac-cielo', 'ac-limon', 'ac-menta', 'ac-lila'];
   // cuántas columnas caben: en el móvil dos, en una tableta cuatro, y seis en grande
-  const columnasSegunAncho = ancho => ancho >= 940 ? 8 : ancho >= 820 ? 6 : ancho >= 520 ? 4 : 2;
+  const columnasSegunAncho = ancho => ancho >= 1120 ? 8 : ancho >= 820 ? 6 : ancho >= 550 ? 4 : 2;
   const PULSACION = 280;        // ms de pulsación para levantar con el dedo (así no estorba al desplazar la página)
 
   function Acomodo(raiz, opc) {
@@ -4560,7 +4607,7 @@ window.AidePalettes = [{"id":"acomodo","name":"Acomodo","light":{"ac-crema":"#fa
     function mide() {
       const cs = getComputedStyle(tablero);
       gap = parseFloat(cs.columnGap) || 14;
-      ch = parseFloat(cs.gridAutoRows) || 170;
+      ch = Math.max(136, parseFloat(cs.gridAutoRows) || 170);
       ancho0 = tablero.clientWidth;
       cols = columnasSegunAncho(ancho0);
       cw = (ancho0 - gap * (cols - 1)) / cols;
@@ -4586,7 +4633,8 @@ window.AidePalettes = [{"id":"acomodo","name":"Acomodo","light":{"ac-crema":"#fa
     }
 
     let arrastra = null, alzadaT = null, redim = null, antes = null, agarre = null, origen = null, pend = null, puntero = { cx: 0, cy: 0 };
-    let timers = [], raf = 0, ultimo = 0, tEstado = 0;
+    let timers = [], raf = 0, ultimo = 0, tEstado = 0, pointerId = null, observer = null, disposed = false;
+    const listeners = new AbortController();
 
     // pone a cada tarjeta su meta; con `escalonado` entran una tras otra (la cascada de «Restablecer»)
     function reacomoda(escalonado) {
@@ -4599,8 +4647,8 @@ window.AidePalettes = [{"id":"acomodo","name":"Acomodo","light":{"ac-crema":"#fa
         c.slot = r;
         const aplica = () => {
           if (c !== arrastra) { c.x.meta = r.x; c.y.meta = r.y; }
-          c.w.meta = r.w + (redim && redim.c === c ? redim.dw : 0);
-          c.h.meta = r.h + (redim && redim.c === c ? redim.dh : 0);
+          // Snap dimensions together with the content mode; animate only position.
+          c.w.meta = r.w; c.h.meta = r.h; fija(c.w); fija(c.h);
           c.el.dataset.tam = CLAVES[c.tam];
           arranca();
         };
@@ -4648,12 +4696,13 @@ window.AidePalettes = [{"id":"acomodo","name":"Acomodo","light":{"ac-crema":"#fa
       if (sigue) raf = requestAnimationFrame(tick); else ultimo = 0;
     }
     function arranca() {
+      if (disposed) return;
       if (quieto()) {      // sin movimiento: todo salta a su sitio, y sigue funcionando
         for (const c of cartas) { c.res.forEach(fija); pinta(c); if (c.reciente && c !== arrastra) { c.reciente = false; c.el.classList.remove('is-reciente'); } }
         hu.res.forEach(fija); pintaHueco();
         return;
       }
-      if (!raf) raf = requestAnimationFrame(tick);
+      if (!raf && !disposed) raf = requestAnimationFrame(tick);
     }
     // junto al borde de la pantalla, la página se desplaza sola mientras arrastras
     function autoDesplaza() {
@@ -4770,6 +4819,7 @@ window.AidePalettes = [{"id":"acomodo","name":"Acomodo","light":{"ac-crema":"#fa
     function arrastraA(cx, cy) {
       const c = arrastra;
       puntero.cx = cx; puntero.cy = cy;
+      mideOrigen(); // also follows the desk's inner scroll container
       c.x.meta = cx + scrollX - origen.x - agarre.x;
       c.y.meta = cy + scrollY - origen.y - agarre.y;
       elige();
@@ -4780,7 +4830,8 @@ window.AidePalettes = [{"id":"acomodo","name":"Acomodo","light":{"ac-crema":"#fa
     // los punteros: ratón (al instante), dedo (tras una pulsación breve)
     tablero.addEventListener('pointerdown', e => {
       const el = e.target.closest('.ac-card');
-      if (!el || e.target.closest('.ac-asa') || (e.pointerType === 'mouse' && e.button !== 0) || arrastra || redim) return;
+      if (!el || e.target.closest('button,a,input') || (e.pointerType === 'mouse' && e.button !== 0) || arrastra || redim || alzadaT || pend || !e.isPrimary) return;
+      pointerId = e.pointerId;
       const c = porEl.get(el);
       pend = { c, id: e.pointerId, x0: e.clientX, y0: e.clientY, toque: e.pointerType !== 'mouse', timer: 0 };
       try { el.setPointerCapture(e.pointerId); } catch (_) { /* no pasa nada */ }
@@ -4807,17 +4858,19 @@ window.AidePalettes = [{"id":"acomodo","name":"Acomodo","light":{"ac-crema":"#fa
         agarre = { x: p.x0 + scrollX - origen.x - c.x.x, y: p.y0 + scrollY - origen.y - c.y.x };
         alza(c, false);
       }
-      if (arrastra) arrastraA(e.clientX, e.clientY);
+      if (arrastra && e.pointerId === pointerId) arrastraA(e.clientX, e.clientY);
     });
     const termina = e => {
       if (pend && e.pointerId === pend.id) { clearTimeout(pend.timer); pend = null; }
-      if (arrastra) baja(arrastra);
+      if (arrastra && e.pointerId === pointerId) { if (e.type === 'pointerup') { arrastraA(e.clientX, e.clientY); baja(arrastra); } else cancela(); }
+      if (e.pointerId === pointerId) pointerId = null;
     };
     tablero.addEventListener('pointerup', termina);
     tablero.addEventListener('pointercancel', termina);
+    tablero.addEventListener('lostpointercapture', termina);
     // con el dedo, una vez levantada la tarjeta la página no debe desplazarse
-    document.addEventListener('touchmove', e => { if (arrastra || redim) e.preventDefault(); }, { passive: false });
-    document.addEventListener('keydown', e => { if (e.key === 'Escape' && (arrastra || redim)) { e.preventDefault(); if (redim) { finRedim(true); } else cancela(); } });
+    document.addEventListener('touchmove', e => { if (arrastra || redim) e.preventDefault(); }, { passive: false, signal: listeners.signal });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && (arrastra || redim)) { e.preventDefault(); if (redim) { finRedim(true); } else cancela(); } }, { signal: listeners.signal });
 
     /* ── el tamaño: la esquina ──────────────────────────────────────── */
     function eligeTam(rw, rh, actual) {
@@ -4842,20 +4895,22 @@ window.AidePalettes = [{"id":"acomodo","name":"Acomodo","light":{"ac-crema":"#fa
       R.c.el.classList.remove('is-redim');
       document.documentElement.classList.remove('ac-redim');
       if (cancelando) { orden = antes.orden.slice(); cartas.forEach((k, i) => { k.tam = antes.tams[i]; }); }
-      else if (!R.mov) R.c.tam = (R.c.tam + 1) % TAMS.length;    // un clic recorre los tamaños
-      reacomoda();
+      else R.c.tam = R.mov ? R.preview : (R.c.tam + 1) % TAMS.length;
+      hu.a.meta = 0; hueco.classList.remove('is-resize-preview');
+      mide(); reacomoda();
       const cambio = cartas.some((k, i) => k.tam !== antes.tams[i]);
       antes = null;
       if (cambio && !cancelando) { onda(R.c); guarda(); anuncia(R.c.nombre + ', size ' + TAMS[R.c.tam].n + '. Saved'); }
     }
     cartas.forEach(c => {
       c.asa.addEventListener('pointerdown', e => {
-        if (e.pointerType === 'mouse' && e.button !== 0) return;
+        if ((e.pointerType === 'mouse' && e.button !== 0) || !e.isPrimary || arrastra || redim || alzadaT || pend) return;
         e.stopPropagation(); e.preventDefault();
         try { c.asa.setPointerCapture(e.pointerId); } catch (_) { /* no pasa nada */ }
         snapshot();
         mideOrigen();
-        redim = { c, x0: e.clientX, y0: e.clientY, ax: c.slot.x, ay: c.slot.y, mov: false, dw: 0, dh: 0 };
+        redim = { c, id: e.pointerId, x0: e.clientX, y0: e.clientY, w0: c.slot.w, h0: c.slot.h, mov: false, preview: c.tam };
+        hueco.className = 'ac-hueco is-resize-preview ' + c.color;
         c.medida.textContent = TAMS[c.tam].n;
         c.el.classList.add('is-redim', 'is-reciente');
         c.reciente = true;
@@ -4863,20 +4918,26 @@ window.AidePalettes = [{"id":"acomodo","name":"Acomodo","light":{"ac-crema":"#fa
         arranca();
       });
       c.asa.addEventListener('pointermove', e => {
-        if (!redim || redim.c !== c) return;
+        if (!redim || redim.c !== c || redim.id !== e.pointerId) return;
         if (!redim.mov && Math.hypot(e.clientX - redim.x0, e.clientY - redim.y0) > 4) redim.mov = true;
         if (!redim.mov) return;
         // dónde está la esquina respecto al origen de la tarjeta, y a qué tamaño se acerca más
-        const rw = e.clientX + scrollX - origen.x - redim.ax, rh = e.clientY + scrollY - origen.y - redim.ay;
-        const i = eligeTam(rw, rh, c.tam);
-        const t = TAMS[i], sw = t.w * cw + (t.w - 1) * gap, sh = t.h * ch + (t.h - 1) * gap;
-        redim.dw = lim((rw - sw) * .22, -22, 26);      // la elasticidad: la tarjeta tira un poco hacia la esquina
-        redim.dh = lim((rh - sh) * .22, -22, 26);
-        if (!ponTam(c, i)) { c.w.meta = c.slot.w + redim.dw; c.h.meta = c.slot.h + redim.dh; arranca(); }
+        const rw = redim.w0 + e.clientX - redim.x0, rh = redim.h0 + e.clientY - redim.y0;
+        const i = eligeTam(rw, rh, redim.preview);
+        redim.preview = i;
+        c.medida.textContent = TAMS[i].n;
+        // Compute the exact destination without changing any real card or saved order.
+        const old = c.tam;
+        c.tam = i;
+        const r = celda(pack(orden).mapa.get(c.id));
+        c.tam = old;
+        hu.x.meta = r.x; hu.y.meta = r.y; hu.w.meta = r.w; hu.h.meta = r.h; hu.a.meta = 1;
+        hu.res.forEach(fija); pintaHueco();
       });
-      const fin = e => { if (redim && redim.c === c) { redim.dw = redim.dh = 0; finRedim(false); } };
+      const fin = e => { if (redim && redim.c === c && redim.id === e.pointerId) finRedim(e.type !== 'pointerup'); };
       c.asa.addEventListener('pointerup', fin);
       c.asa.addEventListener('pointercancel', fin);
+      c.asa.addEventListener('lostpointercapture', fin);
       // con el teclado (Intro o Espacio sobre el asa) el clic también recorre los tamaños
       c.asa.addEventListener('click', e => { if (e.detail === 0) cambiaTam(c, 1, true); });
     });
@@ -4932,7 +4993,7 @@ window.AidePalettes = [{"id":"acomodo","name":"Acomodo","light":{"ac-crema":"#fa
     }
     tablero.addEventListener('keydown', e => {
       const el = e.target.closest && e.target.closest('.ac-card');
-      if (!el || e.target !== el || arrastra) return;
+      if (!el || e.target !== el || arrastra || redim) return;
       const c = porEl.get(el), k = e.key;
       if (k === ' ' || k === 'Enter') { e.preventDefault(); if (alzadaT === c) baja(c); else if (!alzadaT) alza(c, true); }
       else if (k === 'Escape') { if (alzadaT === c) { e.preventDefault(); cancela(); } }
@@ -4972,13 +5033,17 @@ window.AidePalettes = [{"id":"acomodo","name":"Acomodo","light":{"ac-crema":"#fa
     actualizaReset();
     // si cambia el ancho (una ventana más estrecha, el giro del móvil), cambian las columnas
     if (window.ResizeObserver) {
-      new ResizeObserver(() => {
-        if (Math.abs(tablero.clientWidth - ancho0) < 1 || arrastra || redim) return;
+      observer = new ResizeObserver(() => {
+        if (disposed || !tablero.isConnected || Math.abs(tablero.clientWidth - ancho0) < 1) return;
+        if (redim) { finRedim(true); return; }
+        if (arrastra || alzadaT) cancela();
         mide(); reacomoda();
-      }).observe(tablero);
+      });
+      observer.observe(tablero);
     }
 
     return {
+      destroy() { disposed = true; listeners.abort(); if (observer) observer.disconnect(); if (raf) cancelAnimationFrame(raf); clearTimeout(tEstado); timers.forEach(clearTimeout); if (pend) clearTimeout(pend.timer); if (arrastra || redim) document.documentElement.classList.remove('ac-arrastrando','ac-redim'); },
       restablece,
       orden: () => orden.slice(),
       mueve(id, indice) { if (!porId.has(id)) return; orden = orden.filter(x => x !== id); orden.splice(lim(indice, 0, orden.length), 0, id); reacomoda(); guarda(); },
@@ -6884,7 +6949,7 @@ window.AidePalettes = [{"id":"acomodo","name":"Acomodo","light":{"ac-crema":"#fa
       root.append(h('div', { class: 'stack', style: { gap: '12px' } }, A.readOnly || opt.noQuick ? null : quick, hol.length ? h('div', { class: 'warn', title: hol[0].fa }, A.ico('flag'), h('span', null, 'Holiday today: ' + hol.map(x => x.name).join(' · '))) : null, away ? h('div', { class: 'warn', style: { background: 'var(--c-travel)', color: 'var(--ink)' } }, A.ico('globe'), h('span', null, 'Executive is away today: ' + away.title)) : null, board));
       const GO = { month: 'calendar', note: 'notes', timer: 'timer', next: 'calendar', schedule: 'calendar', requests: 'requests', tasks: 'tasks', visitors: 'people', week: 'calendar', free: 'availability', clock: 'timer', overlaps: 'calendar', brief: 'today', projects: 'today' };
       { let px = 0, py = 0, pt = 0; board.addEventListener('pointerdown', e => { px = e.clientX; py = e.clientY; pt = Date.now(); }); board.addEventListener('click', e => { const c = e.target.closest('.ac-card'); if (!c || e.target.closest('button,a,input') || Math.hypot(e.clientX - px, e.clientY - py) > 8 || Date.now() - pt > 450) return; const k = c.dataset.id; if (k === 'projects') { location.href = 'https://danialmor.github.io/VERTEX/msp-bi/'; return; } if (GO[k] && GO[k] !== 'today') location.hash = '#/' + GO[k]; }); }
-      board.addEventListener('dblclick', e => { const c = e.target.closest('.ac-card'); if (c && GO[c.dataset.id]) location.hash = '#/' + GO[c.dataset.id]; });
+      board.addEventListener('dblclick', e => { const c = e.target.closest('.ac-card'); if (c && !e.target.closest('button,a,input') && GO[c.dataset.id]) location.hash = '#/' + GO[c.dataset.id]; });
       let first = true;
       const live = () => { if (!board.isConnected) return clearInterval(iv); const n = new Date(), mi = n.getMinutes() + n.getSeconds() / 60, hr = (n.getHours() % 12) + mi / 60, set = (k, deg) => board.querySelectorAll('[data-hand=' + k + ']').forEach(e => e.setAttribute('transform', 'rotate(' + deg.toFixed(1) + ' 60 50)')); set('h', hr * 30); set('m', mi * 6); set('s', n.getSeconds() * 6);
         const cd = timerState(), v = board.querySelector('[data-timer-val]'), l = board.querySelector('[data-timer-lab]'), r = board.querySelector('[data-timer-ring]'); if (v) { const left = cd ? (cd.end ? Math.max(0, (cd.end - Date.now()) / 1000) : (cd.left != null ? cd.left : cd.total)) : 25 * 60, tot = cd ? cd.total : 25 * 60, ss = Math.ceil(left); v.textContent = A.pad(Math.floor(ss / 60)) + ':' + A.pad(ss % 60); l.textContent = cd && cd.end ? 'running' : cd && cd.left != null ? 'paused' : 'ready'; if (r) r.setAttribute('stroke-dashoffset', (201 * (1 - (cd && (cd.end || cd.left != null) ? left / tot : 1))).toFixed(1)); } };
@@ -6892,17 +6957,17 @@ window.AidePalettes = [{"id":"acomodo","name":"Acomodo","light":{"ac-crema":"#fa
       /* desktop: size the rows so every card fits on screen without scrolling */
       const tab = board.querySelector('.ac-tablero');
       if (innerWidth >= 900 && !opt.noFit) {
-        const tw = tab.clientWidth, cols = tw >= 940 ? 8 : tw >= 820 ? 6 : 4, cells = Object.values(cards).reduce((a, c) => a + (+c.size[0]) * (+c.size[2]), 0), rows = Math.max(3, Math.ceil(cells / cols * 1.12)), budget = innerHeight - board.getBoundingClientRect().top - 134;
-        tab.style.setProperty('--ac-fila', Math.max(64, Math.min(300, Math.floor((budget - (rows - 1) * 14) / rows))) + 'px');
+        const tw = tab.clientWidth, cols = tw >= 1120 ? 8 : tw >= 820 ? 6 : tw >= 550 ? 4 : 2, cells = Object.values(cards).reduce((a, c) => a + (+c.size[0]) * (+c.size[2]), 0), rows = Math.max(3, Math.ceil(cells / cols * 1.12)), budget = innerHeight - board.getBoundingClientRect().top - 134;
+        tab.style.setProperty('--ac-fila', Math.max(136, Math.min(300, Math.floor((budget - (rows - 1) * 14) / rows))) + 'px');
       }
-      Acomodo(board, { alCambiar: st => { if (first) { first = false; } S[bk] = { orden: st.orden, tamanos: st.tamanos }; A.save('board'); } });
+      const tileEngine = Acomodo(board, { alCambiar: st => { if (first) { first = false; } S[bk] = { orden: st.orden, tamanos: st.tamanos }; A.save('board'); } });
       /* live: redraw when data changes, every 30 s (for "next up"), and when the tab comes back — never while a card is being dragged */
       let t = 0; const busy = () => board.querySelector('.is-alzada,.is-redim') || (document.activeElement && document.activeElement.tagName === 'INPUT' && document.activeElement.value);
       const redo = () => { if (!board.isConnected) return; if (busy()) { t = setTimeout(redo, 1500); return; } A.route(); };
       const kick = () => { clearTimeout(t); t = setTimeout(redo, 350); };
       const offs = [A.on('change', k => { if (k !== 'board' && k !== 'settings') kick(); }), A.on('settings', kick)], ivr = setInterval(() => { if (!document.hidden) kick(); }, 30000), vis = () => { if (!document.hidden) kick(); };
-      document.addEventListener('visibilitychange', vis); window.addEventListener('resize', kick);
-      A.views.today._off = () => { offs.forEach(f => f()); clearInterval(ivr); clearTimeout(t); document.removeEventListener('visibilitychange', vis); window.removeEventListener('resize', kick); };
+      document.addEventListener('visibilitychange', vis);
+      A.views.today._off = () => { tileEngine.destroy(); offs.forEach(f => f()); clearInterval(iv); clearInterval(ivr); clearTimeout(t); document.removeEventListener('visibilitychange', vis); };
     },
   };
 
