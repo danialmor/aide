@@ -313,4 +313,4 @@
 })();
 
 /* Latin digits inside templates too (owner 2026-12-02) */
-(function(){function go(){try{if(window.parent&&window.parent!==window&&window.parent.AideLatinDigits)window.parent.AideLatinDigits(document)}catch(e){}}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",go);else go();})();
+(function(){function go(){try{if(window.parent&&window.parent!==window){if(window.parent.AideLatinDigits)window.parent.AideLatinDigits(document);if(window.parent.AideDocEnhance)window.parent.AideDocEnhance(document)}}catch(e){}}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",go);else go();})();

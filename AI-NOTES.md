@@ -120,3 +120,4 @@ the design decisions and anything that speeds up the next session.**
   also inside template iframes (`templates/fa.js` calls `parent.AideLatinDigits`) and on `ceo.html`.
 - Today: the board header (hint + Reset/Saved) is moved into the page top bar beside the title (`.ac-cab-in-top`).
 - Digits v2: removed Persian-digit output at the source (D.faNum, templates/fa.js FD/num, ceo.html n/hm) and added -nu-latn to every fa-IR Intl format; the observer and the template translator were fighting.
+- Safety: every Reset/بازنشانی/Restablecer/data-reinicia button (main page + all template iframes) asks for confirmation first (AideDocEnhance in js/global-fixes.js; timer page excluded). Right-click on an item opens its editor (focus + dblclick + F2/Enter); tested on Semana.

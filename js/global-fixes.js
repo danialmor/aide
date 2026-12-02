@@ -24,6 +24,37 @@
     doc.addEventListener('input', e => { const t = e.target; if (t && 'value' in t && RX.test(t.value)) {  const p = t.selectionStart; t.value = fixStr(t.value); try { t.setSelectionRange(p, p); } catch (_) {} }  }, true);
   };
   window.AideLatinDigits(document);
+  /* Safety + editing for any document (main page and every template iframe):
+     - every Reset / بازنشانی / Restablecer button asks first (it can wipe a whole board);
+     - right-click on an item opens its editor (double-click, Enter/F2 on the focused item). */
+  window.AideDocEnhance = function (doc) {
+    if (!doc || doc.__aideEnh) return; doc.__aideEnh = true;
+    const win = doc.defaultView || window;
+    const RESET = /\b(reset|restablec\w*|reinici\w*|start over)\b|بازنشانی|ریست/i;
+    doc.addEventListener('click', e => {
+      const b = e.target.closest && e.target.closest('button,[role=button],a');
+      if (!b || b.__aideOk) return;
+      const txt = [b.textContent, b.getAttribute('aria-label'), b.getAttribute('title')].join(' ');
+      const isReset = RESET.test(txt) || b.hasAttribute('data-reinicia') || b.hasAttribute('data-restablecer') || b.hasAttribute('data-restablece') || b.classList.contains('ac-reset');
+      if (!isReset) return;
+      if (/^#\/timer/.test((window.location.hash || '')) && doc === document) return;   // timer reset only resets a countdown
+      if (!win.confirm('بازنشانی همه‌ی تغییرات این بخش را پاک می‌کند و به حالت اول برمی‌گرداند.\nمطمئن هستید؟\n\nReset will erase all changes in this section. Continue?')) { e.preventDefault(); e.stopImmediatePropagation(); return; }
+    }, true);
+    doc.addEventListener('contextmenu', e => {
+      const t = e.target; if (!t || !t.closest) return;
+      if (t.closest('input,textarea,select,[contenteditable=true],a[href]')) return;   // keep the normal menu for text and links
+      const item = t.closest('[tabindex]:not(main):not(body),[data-id],[data-ev],[data-evento],.ac-card,[class*="-ev"],[class*="evento"],[class*="event"],li,article');
+      if (!item) return;
+      e.preventDefault();
+      try { item.focus({ preventScroll: true }); } catch (_) {}
+      const opt = { bubbles: true, cancelable: true, view: win, clientX: e.clientX, clientY: e.clientY };
+      const dbl = new win.MouseEvent('dblclick', opt); const handled = !t.dispatchEvent(dbl);
+      ['F2', 'Enter'].some(k => { const ev = new win.KeyboardEvent('keydown', { key: k, code: k, bubbles: true, cancelable: true }); item.dispatchEvent(ev); return ev.defaultPrevented; });
+      if (!handled && doc === document && !t.closest('button')) t.dispatchEvent(new win.MouseEvent('click', opt));
+    }, true);
+  };
+  window.AideDocEnhance(document);
+
   try { const A = window.Aide; if (A && A.settings) { const S = A.settings(); if (S && S.digits !== 'latin') { S.digits = 'latin'; } } } catch (_) {}
 
   /* Today: move the board header into the top bar. */
