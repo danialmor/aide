@@ -99,3 +99,5 @@ the design decisions and anything that speeds up the next session.**
 - Bug fix: the top-bar section pill (`.side .nav`) did not scroll with the mouse wheel on desktop. Added a `wheel`
   listener at the end of `index.html` that turns vertical wheel into sideways scroll (RTL-aware; off when `data-nav=side`).
   sw.js VERSION bumped.
+- Slim top bar (owner request): nav pill items 32px tall / 13px text, circles 38px; bell (Requests), Users and the
+  profile avatar circle are hidden on the desktop top bar (Requests stays in the nav pill). CSS block "Slim top bar".
