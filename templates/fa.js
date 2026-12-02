@@ -311,3 +311,6 @@
   // AIDE theme (dark/light) is sent by the parent tab
   addEventListener('message', function (e) { var d = e.data || {}; if (d.aideTheme) root.style.colorScheme = d.aideTheme });
 })();
+
+/* Latin digits inside templates too (owner 2026-12-02) */
+(function(){function go(){try{if(window.parent&&window.parent!==window&&window.parent.AideLatinDigits)window.parent.AideLatinDigits(document)}catch(e){}}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",go);else go();})();

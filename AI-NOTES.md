@@ -115,3 +115,7 @@ the design decisions and anything that speeds up the next session.**
 - Fix: Settings → Profile/data tabs crashed with "V is not defined" (data render used the vault's private `V`); now `A.vault`.
 - CEO view tab: settings column (private link + layout list, compact 44px rows) beside a phone-frame live preview
   sized to the viewport (`.ceo-pair`); page does not scroll on desktop ≥901×700.
+- Digits are ALWAYS Latin (owner rule): `D.dig` returns Latin, the Digits setting row was removed, and
+  `js/global-fixes.js` rewrites any Persian/Arabic-Indic digit in text, attributes and inputs (MutationObserver),
+  also inside template iframes (`templates/fa.js` calls `parent.AideLatinDigits`) and on `ceo.html`.
+- Today: the board header (hint + Reset/Saved) is moved into the page top bar beside the title (`.ac-cab-in-top`).

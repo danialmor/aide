@@ -2466,7 +2466,7 @@ select { background-color: var(--paper); color: var(--ink); }
   const fFullL = new Intl.DateTimeFormat('fa-IR-u-ca-persian-nu-latn', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
   const WN = ['دوشنبه', 'سه‌شنبه', 'چهارشنبه', 'پنجشنبه', 'جمعه', 'شنبه', 'یکشنبه'], WL = ['د', 'س', 'چ', 'پ', 'ج', 'ش', 'ی'];   // D.dow: 0 = Monday
   D.isJ = isJ;
-  D.dig = x => A.settings().digits === 'persian' ? D.faNum(x) : String(x);
+  D.dig = x => String(x);   // owner 2026-12-02: digits are always Latin across the site
   D.wname = dow => isJ() ? WN[dow] : D.DOW3[dow];
   D.wletter = dow => isJ() ? WL[dow] : D.DOW3[dow][0];
   D.dnum = n => D.dig(isJ() ? D.jalali(n).d : D.ymd(n).d);
@@ -2531,7 +2531,6 @@ select { background-color: var(--paper); color: var(--ink); }
       h('section', { class: 'card' }, h('h3', null, 'Shamsi calendar & holidays'), h('div', { class: 'sett' },
         row('Calendar (all views)', seg('calSystem', [['gregorian', 'Gregorian'], ['jalali', 'Shamsi']]), 'Day, week, month, year, agenda and Today all follow this. Shamsi uses Persian month and weekday names; the Gregorian date stays small beside each day.'),
         row('Page direction', seg('dir', [['ltr', 'Left to right'], ['rtl', 'Right to left']]), 'Right to left mirrors the menu, calendar and lists for Persian. Language stays English for now; the Moxen boards keep their own layout.'),
-        row('Digits', seg('digits', [['latin', '1 2 3'], ['persian', '۱ ۲ ۳']]), 'Latin digits are easier to read next to English text.'),
         row('Second calendar under each day', seg('secondary', [['persian', 'Shamsi'], ['islamic', 'Hijri'], ['none', 'None']])),
         row('Weekend', seg('weekend', [['sat-sun', 'Sat–Sun'], ['fri', 'Friday'], ['thu-fri', 'Thu–Fri']]), 'Tints the weekend in the calendar.'),
         row('Iranian holidays', tf('holidaysOn', true), 'Fixed Shamsi holidays plus the lunar (Hijri) ones.'),
@@ -7959,7 +7958,8 @@ window.AidePalettes = [{"id":"acomodo","name":"Acomodo","light":{"ac-crema":"#fa
   <script src="./js/flipclock.js?v=2"></script>
   <script src="./js/template-frames.js?v=5"></script>
   <script src="./js/customizable-tabs.js?v=7"></script>
-  <script src="./js/settings-tabs.js?v=1"></script>
+  <script src="./js/settings-tabs.js?v=2"></script>
+  <script src="./js/global-fixes.js?v=1"></script>
   <script>
     Aide.boot();
   </script>

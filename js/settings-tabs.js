@@ -33,9 +33,9 @@
       cards.slice(0, 2).forEach(c => c.remove());
       const cal = cards[2]; if (!cal) return;
       const rows = Array.from((cal.querySelector('.sett') || cal).children);
-      if (cur === 'cal') { rows.slice(5).forEach(r => r.remove()); }
+      if (cur === 'cal') { rows.slice(4).forEach(r => r.remove()); }
       else {
-        rows.slice(0, 5).forEach(r => r.remove());
+        rows.slice(0, 4).forEach(r => r.remove());
         const t = cal.querySelector('h3'); if (t) t.textContent = fa() ? 'تعطیلات' : 'Holidays';
       }
       return;
