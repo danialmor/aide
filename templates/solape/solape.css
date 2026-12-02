@@ -309,3 +309,8 @@ b { font-weight: 600; }
 @media (prefers-reduced-motion: reduce) {
   .so-dt, .so-ev, .so-costura, .so-ch, .so-ch-det, .so-banda, .so-boton, .so-exporta, .so-acc, .so-flecha-b, .so-punto, .so-cuenta { transition-duration: .01ms !important; transition-delay: 0s !important; }
 }
+
+/* AIDE 2026-12-02: no hint footer, tighter frame so the page fits without scrolling */
+.so-pie { display: none !important; }
+.so-escena { padding: 8px !important; }
+.so-agenda-papel { padding-top: 12px !important; padding-bottom: 10px !important; gap: 8px !important; }
