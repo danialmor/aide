@@ -369,3 +369,6 @@ h1, p { margin: 0; }
   .sm-ev.is-entra, .sm-aviso { animation: none; }
   .sm-nuevo, .sm-nuevo svg, .sm-flecha svg, .sm-reinicia svg { transition: none; }
 }
+
+/* AIDE fix 2026-12-02: the theme bridge left these two pills white-on-white */
+.sm-nuevo, .sm-ahora-hora { background: linear-gradient(180deg, #e8763f, #c9521d) !important; color: #fff !important; }
