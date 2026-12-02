@@ -1821,6 +1821,21 @@ iframe.aide-tpl { border-radius: 0; }
   html:not([data-nav=side]) .side .side-foot .who, html:not([data-nav=side]) .side .side-foot .avatar { display: none !important; }
 }
 
+/* One control standard (owner's request 2026-12-02): top bar, page actions, quick add, reset/saved — all 38px pills, 13px text, same surface. */
+:root { --ctl-h: 38px; --ctl-fs: 13px; --ctl-shadow: 0 1px 0 var(--rim) inset, 0 6px 16px -14px var(--shadow-soft); }
+.topbar .btn, .ac-acciones .ac-reset, .ac-acciones .ac-estado, .ac-acciones button {
+  min-height: var(--ctl-h) !important; height: var(--ctl-h) !important; padding: 0 14px !important; gap: 6px !important;
+  font-size: var(--ctl-fs) !important; font-weight: 600 !important; border-radius: 999px !important;
+  border: 0 !important; box-shadow: var(--ctl-shadow) !important; min-width: 0 !important; }
+.topbar .btn:not(.primary), .ac-acciones .ac-reset, .ac-acciones .ac-estado, .ac-acciones button { background: var(--paper) !important; color: var(--ink) !important; }
+.topbar .btn.primary { background: var(--ink) !important; color: var(--canvas, #fff) !important; }
+.topbar .btn .icon, .ac-acciones svg { width: 16px !important; height: 16px !important; }
+.ac-acciones .ac-estado-ico { width: 16px !important; height: 16px !important; }
+.mx-wrap > .stack > input.noprint, input.quick {
+  height: var(--ctl-h) !important; min-height: var(--ctl-h) !important; padding: 0 16px !important; font-size: var(--ctl-fs) !important;
+  border-radius: 999px !important; border: 0 !important; background: var(--paper) !important; box-shadow: var(--ctl-shadow) !important; }
+@media (min-width: 821px) { html:not([data-nav=side]) .side .side-foot .btn, html:not([data-nav=side]) .side .side-foot button, html:not([data-nav=side]) .tb-circle { box-shadow: var(--ctl-shadow) !important; } }
+
 
 /* AIDE board: one isolated grid per tile; content is not positioned against
    animated pixel coordinates. Size classes change only when the resize is committed. */
@@ -8026,18 +8041,19 @@ window.AidePalettes = [{"id":"acomodo","name":"Acomodo","light":{"ac-crema":"#fa
 })();
 </script>
 <script>
-/* Top bar: mouse wheel scrolls the section pill sideways (desktop) */
+/* Top bar: mouse wheel scrolls the section pill sideways (desktop). Window-level capture so it works however the nav is (re)built. */
 (function(){
-  var nav=document.querySelector('.side .nav'); if(!nav) return;
-  nav.addEventListener('wheel',function(e){
+  window.addEventListener('wheel',function(e){
+    var nav=e.target&&e.target.closest&&e.target.closest('.side .nav'); if(!nav) return;
     if(document.documentElement.getAttribute('data-nav')==='side') return;
-    if(nav.scrollWidth<=nav.clientWidth) return;
+    if(nav.scrollWidth<=nav.clientWidth+1) return;
     var d=Math.abs(e.deltaX)>Math.abs(e.deltaY)?e.deltaX:e.deltaY; if(!d) return;
-    if(e.deltaMode===1) d*=16;
+    if(e.deltaMode===1) d*=16; else if(e.deltaMode===2) d*=nav.clientWidth;
+    var vertical=Math.abs(e.deltaY)>=Math.abs(e.deltaX);
     var rtl=getComputedStyle(nav).direction==='rtl';
-    nav.scrollLeft+= (rtl && Math.abs(e.deltaY)>=Math.abs(e.deltaX)) ? -d : d;
-    e.preventDefault();
-  },{passive:false});
+    nav.scrollBy({left:(rtl&&vertical)?-d:d,behavior:'auto'});
+    e.preventDefault(); e.stopPropagation();
+  },{passive:false,capture:true});
 })();
 </script>
 </body>

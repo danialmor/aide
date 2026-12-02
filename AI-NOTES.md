@@ -101,3 +101,6 @@ the design decisions and anything that speeds up the next session.**
   sw.js VERSION bumped.
 - Slim top bar (owner request): nav pill items 32px tall / 13px text, circles 38px; bell (Requests), Users and the
   profile avatar circle are hidden on the desktop top bar (Requests stays in the nav pill). CSS block "Slim top bar".
+- Wheel fix v2: listener now on `window` (capture) and matches `.side .nav` via `closest`, so it survives the nav being rebuilt.
+- One control standard: `--ctl-h: 38px`, `--ctl-fs: 13px`, `--ctl-shadow`; applied to top bar, page action buttons
+  (`.topbar .btn`), quick-add input, and the board's Reset / Saved pills (`.ac-acciones`). CSS block "One control standard".
