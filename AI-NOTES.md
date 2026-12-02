@@ -112,3 +112,6 @@ the design decisions and anything that speeds up the next session.**
   base tab through `A._settingsTab` (exposed in the settings view) and keeps only that tab's cards; the recovery card
   now shows only under Storage & backup. Compact rows (hints clamped to 2 lines); `.page` overflow hidden on settings
   for desktop ≥1100×700.
+- Fix: Settings → Profile/data tabs crashed with "V is not defined" (data render used the vault's private `V`); now `A.vault`.
+- CEO view tab: settings column (private link + layout list, compact 44px rows) beside a phone-frame live preview
+  sized to the viewport (`.ceo-pair`); page does not scroll on desktop ≥901×700.

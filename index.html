@@ -4412,7 +4412,7 @@ select { background-color: var(--paper); color: var(--ink); }
         card('Schedule', row('Day starts at', num('dayStart', 0, 12), 'Hour, 0–12'), row('Day ends at', num('dayEnd', 12, 24), 'Hour, 12–24'), row('Default event length', num('defDur', 15, 480, 15), 'Minutes'), row('Buffer between meetings', num('buffer', 0, 60, 5), 'Minutes, used for free windows'), row('Default reminder', num('remind', 0, 120, 5), 'Minutes before; 0 = none')),
         card('Security', row('Auto-lock after', num('lockMin', 0, 240), 'Minutes of inactivity; 0 = never'), row('Lock now', h('button', { class: 'btn', type: 'button', onClick: lock }, A.ico('lock'), 'Lock')), h('p', { class: 'note' }, 'Your workspace and account settings are stored online in Cloudflare. “Remember me” uses a server-issued secure session cookie; it does not save your password or workspace records on this device.')),
         card('Notifications', row('Reminders & timers', h('button', { class: 'btn', type: 'button', onClick: async () => { if (!('Notification' in window)) return A.toast('This browser has no notification support.'); const r = await Notification.requestPermission(); A.toast('Notifications: ' + r); } }, A.ico('bell'), 'Allow notifications'), 'Alerts only fire while the desk is open (also on the iPhone/iPad home-screen app).')),
-        card('Online storage', h('p', { class: 'note' }, 'Workspace records (calendar, requests, tasks, notes, contacts and availability) are saved in Cloudflare D1. Personal preferences are saved separately for each account. This page does not use a local workspace database.'), row('Signed-in account', h('span', { class: 'chip' }, V.user() || 'Online account')), row('Save status', h('span', { class: 'chip', 'data-aide-save-status': '' }, 'Checking online sync…'))),
+        card('Online storage', h('p', { class: 'note' }, 'Workspace records (calendar, requests, tasks, notes, contacts and availability) are saved in Cloudflare D1. Personal preferences are saved separately for each account. This page does not use a local workspace database.'), row('Signed-in account', h('span', { class: 'chip' }, A.vault.user() || 'Online account')), row('Save status', h('span', { class: 'chip', 'data-aide-save-status': '' }, 'Checking online sync…'))),
         card('About', h('p', { class: 'note' }, 'Aide · Executive Desk v1.0. Design language inspired by Moxen’s free resources (moxen.cl/recursos): cream paper, cacao ink, pastel categories and spring motion. All code in this project is original and dependency-free.'), h('p', { class: 'note' }, 'Shortcuts: ⌘/Ctrl + K search · N new event · T today · ← → previous/next in the calendar · in the calendar, arrow keys move a focused event, Shift + ↑↓ changes its length.'))));
     },
   };
@@ -7953,7 +7953,7 @@ window.AidePalettes = [{"id":"acomodo","name":"Acomodo","light":{"ac-crema":"#fa
   </script>
   <script src="./template-calendar-tabs.js?v=4"></script>
   <script src="./js/smart-tiles.js?v=1"></script>
-  <script src="./js/ceo-view.js?v=3"></script>
+  <script src="./js/ceo-view.js?v=4"></script>
   <script src="./js/ai-bridge.js?v=2"></script>
   <script src="./js/team.js?v=1"></script>
   <script src="./js/flipclock.js?v=2"></script>
