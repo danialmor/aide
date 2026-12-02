@@ -8009,5 +8009,20 @@ window.AidePalettes = [{"id":"acomodo","name":"Acomodo","light":{"ac-crema":"#fa
   setInterval(build, 500);
 })();
 </script>
+<script>
+/* Top bar: mouse wheel scrolls the section pill sideways (desktop) */
+(function(){
+  var nav=document.querySelector('.side .nav'); if(!nav) return;
+  nav.addEventListener('wheel',function(e){
+    if(document.documentElement.getAttribute('data-nav')==='side') return;
+    if(nav.scrollWidth<=nav.clientWidth) return;
+    var d=Math.abs(e.deltaX)>Math.abs(e.deltaY)?e.deltaX:e.deltaY; if(!d) return;
+    if(e.deltaMode===1) d*=16;
+    var rtl=getComputedStyle(nav).direction==='rtl';
+    nav.scrollLeft+= (rtl && Math.abs(e.deltaY)>=Math.abs(e.deltaX)) ? -d : d;
+    e.preventDefault();
+  },{passive:false});
+})();
+</script>
 </body>
 </html>

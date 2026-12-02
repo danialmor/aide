@@ -94,3 +94,8 @@ the design decisions and anything that speeds up the next session.**
 - Guard pointer IDs, cancel interactions if the board width changes, remove resize-triggered full route redraw, and disconnect the observer/document listeners on view destruction.
 - Validation: Acomodo JS parsed; 16,380 simulated resize/packing combinations at 13 board widths passed size selection, column bounds and non-overlap assertions. Browser-level Chrome/Safari/iPad gesture and visual verification still needed before release.
 - Keep existing data, board preference keys and API unchanged. Before merging, update sw.js VERSION and VERTEX release metadata per release checklist, then sync the VERTEX copy. 
+
+## 2026-12-02
+- Bug fix: the top-bar section pill (`.side .nav`) did not scroll with the mouse wheel on desktop. Added a `wheel`
+  listener at the end of `index.html` that turns vertical wheel into sideways scroll (RTL-aware; off when `data-nav=side`).
+  sw.js VERSION bumped.
