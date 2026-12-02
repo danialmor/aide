@@ -34,6 +34,8 @@
     const grow = top.querySelector(':scope > .grow');
     head.classList.add('ac-cab-in-top');
     if (grow) grow.replaceWith(head); else top.insertBefore(head, top.lastChild);
+    const acts = head.querySelector('.ac-acciones'), firstBtn = top.querySelector(':scope > .btn, :scope > button');
+    if (acts && firstBtn) { acts.classList.add('ac-acts-in-top'); firstBtn.before(acts); }
   }
   new MutationObserver(placeBoardHead).observe(document.documentElement, { childList: true, subtree: true });
   const css = document.createElement('style');
@@ -41,7 +43,9 @@
   .topbar .ac-cab-in-top{flex:1 1 auto;min-width:0;width:auto !important;align-self:center;align-items:center !important;padding:0 12px !important;margin:0 !important;gap:12px}
   .topbar .ac-cab-in-top .ac-titulo{min-width:0}
   .topbar .ac-cab-in-top .ac-hint{margin:0;font-size:12px;color:var(--soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .topbar .ac-cab-in-top .ac-acciones{flex:none;display:flex;gap:8px}
+  .topbar:has(.ac-cab-in-top){align-items:center !important;gap:8px !important;flex-wrap:nowrap}
+  .topbar .ac-acts-in-top{flex:none;display:flex !important;align-items:center;gap:8px;margin:0 !important}
+  .topbar .ac-acts-in-top > *{height:var(--ctl-h,38px) !important;min-height:var(--ctl-h,38px) !important;margin:0 !important;display:inline-flex !important;align-items:center}
   @media (max-width:1100px){ .topbar .ac-cab-in-top .ac-titulo{display:none} }
   `;
   document.head.append(css);
