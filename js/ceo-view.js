@@ -11,9 +11,18 @@
     render(root) {
       const fa = (A.settings().lang || 'en') === 'fa', t = (f, e) => fa ? f : e;
       const tok = saved(), S = A.settings();
-      const KEYS = ['stats', 'brief', 'today', 'next', 'reminders', 'projects'];
-      const NAMES = { stats: [t('اعداد', 'Numbers'), t('جلسات امروز، این هفته، یادآورها، جلسه‌ی بعد', 'Meetings today, this week, reminders, next meeting')], brief: [t('خلاصه‌ی هوشمند', 'Smart brief'), t('یک خط خلاصه‌ی روز', 'One-line summary of the day')], today: [t('امروز', 'Today'), t('جلسه‌های امروز', "Today's meetings")], next: [t('روزهای آینده', 'Next days'), t('۱۴ روز آینده', 'The next 14 days')], reminders: [t('یادآورها', 'Reminders'), t('یادآورهای باز', 'Open reminders')], projects: [t('کنترل پروژه', 'Project control'), t('وضعیت هر پروژه', 'Status of every project')] };
-      const DEF = { phone: { order: ['brief', 'stats', 'today', 'reminders', 'next', 'projects'], hide: {}, wide: {} }, desktop: { order: KEYS.slice(), hide: {}, wide: { stats: 1, brief: 1, projects: 1 } } };
+      const KEYS = ['stats', 'brief', 'today', 'next', 'reminders', 'projects', 'insights', 'focus', 'nextmeet', 'load', 'conflicts', 'people', 'away', 'overdue', 'ask'];
+      const NAMES = { stats: [t('اعداد', 'Numbers'), t('جلسات امروز، این هفته، یادآورها، جلسه‌ی بعد', 'Meetings today, this week, reminders, next meeting')], brief: [t('خلاصه‌ی هوشمند', 'Smart brief'), t('یک خط خلاصه‌ی روز', 'One-line summary of the day')], today: [t('امروز', 'Today'), t('جلسه‌های امروز', "Today's meetings")], next: [t('روزهای آینده', 'Next days'), t('۱۴ روز آینده', 'The next 14 days')], reminders: [t('یادآورها', 'Reminders'), t('یادآورهای باز', 'Open reminders')], projects: [t('کنترل پروژه', 'Project control'), t('وضعیت هر پروژه', 'Status of every project')],
+        insights: ['✦ ' + t('بینش‌های هوشمند', 'Smart insights'), t('تحلیل خودکار هفته: شلوغ‌ترین روز، جلسه‌های پشت‌سرهم، تداخل، زمان آزاد', 'Automatic analysis: busiest day, back-to-back, conflicts, free time')],
+        focus: [t('زمان‌های آزاد امروز', 'Free time today'), t('بهترین وقت برای تماس یا تمرکز', 'Best time for a call or focus')],
+        nextmeet: [t('جلسه‌ی بعدی', 'Next meeting'), t('شمارش معکوس، مکان و افراد', 'Countdown, place and people')],
+        load: [t('بار کاری هفته', 'Week load'), t('ساعت جلسه در هر روز', 'Meeting hours per day')],
+        conflicts: [t('تداخل‌ها', 'Conflicts'), t('جلسه‌های هم‌زمان در ۷ روز آینده', 'Overlaps in the next 7 days')],
+        people: [t('افراد این هفته', 'People this week'), t('بیشترین جلسه با چه کسی', 'Who the CEO meets most')],
+        away: [t('سفر و خارج از دفتر', 'Travel & away'), t('۳۰ روز آینده', 'Next 30 days')],
+        overdue: [t('یادآورهای عقب‌افتاده', 'Overdue reminders'), t('مواردی که از موعدشان گذشته', 'Past their due date')],
+        ask: ['✦ ' + t('دستیار هوش مصنوعی', 'AI assistant'), t('دستیار محلی VERTEX، روی دستگاه مدیرعامل', 'VERTEX local assistant, on the CEO’s device')] };
+      const DEF = { phone: { order: ['brief', 'nextmeet', 'stats', 'insights', 'today', 'focus', 'reminders', 'overdue', 'conflicts', 'load', 'people', 'away', 'next', 'projects', 'ask'], hide: {}, wide: {} }, desktop: { order: KEYS.slice(), hide: {}, wide: { stats: 1, brief: 1, projects: 1, insights: 1 } } };
       if (!S.ceoLayout) S.ceoLayout = JSON.parse(JSON.stringify(DEF));
       const LY = S.ceoLayout; ['phone', 'desktop'].forEach(m => { LY[m] = LY[m] || JSON.parse(JSON.stringify(DEF[m])); LY[m].hide = LY[m].hide || {}; LY[m].wide = LY[m].wide || {}; KEYS.forEach(k => { if (!LY[m].order.includes(k)) LY[m].order.push(k); }); });
       const OP = LY.opts = Object.assign({ theme: 'light', privacy: false, greeting: '', refresh: 2, defaultView: 'all', showFilter: true, density: 'normal' }, LY.opts || {});
@@ -74,7 +83,7 @@
         .cv .btn{min-height:38px!important;font-size:13px!important}
         .cv-tabs{align-self:start;justify-self:start}
         .cv-pane{display:grid;gap:10px}
-        .cv-list{display:grid;gap:6px}
+        .cv-list{display:grid;gap:6px;grid-template-columns:repeat(auto-fill,minmax(330px,1fr))}
         .cv-item{display:flex;align-items:center;gap:10px;min-height:44px;padding:0 10px;border-radius:999px;background:var(--canvas)}
         .cv-item.off{opacity:.5}.cv-item .icon-btn{width:30px;height:30px}
         .cv-name{flex:1;min-width:0;display:flex;gap:8px;align-items:baseline;overflow:hidden;white-space:nowrap}.cv-name b{font-size:13px}.cv-name small{font-size:11.5px;color:var(--soft);overflow:hidden;text-overflow:ellipsis}

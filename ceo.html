@@ -57,6 +57,7 @@ h1{font-size:clamp(34px,5vw,54px);font-weight:600;letter-spacing:-.035em;line-he
 @media (max-width:640px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.grid{grid-template-columns:1fr}h1{font-size:34px}.who small{display:none}.card{border-radius:20px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 html.ceo-dark{filter:invert(1) hue-rotate(180deg);background:#fff}html.ceo-dark img,html.ceo-dark video{filter:invert(1) hue-rotate(180deg)}html.ceo-nofilter header .seg{display:none!important}html.ceo-compact .card{padding:12px 14px!important}html.ceo-compact .ev{padding-block:6px!important}html.ceo-compact h1{font-size:1.5em!important;margin:.3em 0!important}
+.x .xl{margin:0;padding:0 18px 8px;display:grid;gap:6px;font-size:14px}.xb{display:grid;grid-template-columns:minmax(60px,auto) 1fr auto;gap:10px;align-items:center;font-size:13px;padding:4px 0}.xb i{height:8px;border-radius:99px;background:rgba(127,127,127,.15);overflow:hidden;display:block}.xb em{display:block;height:100%;border-radius:99px;background:var(--accent,#6b5cff)}.xb b{font-variant-numeric:tabular-nums}.xc{display:grid;gap:2px;padding:7px 0;border-bottom:1px solid rgba(127,127,127,.12);font-size:14px}.xc small{color:var(--soft);font-size:12px}.xbig{font-size:34px;font-weight:600;font-variant-numeric:tabular-nums}.x.xi{background:linear-gradient(135deg,rgba(107,92,255,.10),rgba(47,158,110,.08)),var(--card)}.x .pill{margin:4px 0 10px}
 </style>
 </head>
 <body>
@@ -109,14 +110,62 @@ html.ceo-dark{filter:invert(1) hue-rotate(180deg);background:#fff}html.ceo-dark 
   }
   /* CEO page options (set by the secretary in the CEO view tab, stored in ceoLayout.opts) */
   function O() { var pv = null; try { pv = JSON.parse(decodeURIComponent((location.hash.match(/pv=([^&]+)/) || [])[1] || 'null')) } catch (e) { } var o = ((pv || (D && D.ceoLayout) || {}).opts) || {}; return o }
-  var KEYS = ['stats', 'brief', 'today', 'next', 'reminders', 'projects'];
-  var DEF = { phone: { order: ['brief', 'stats', 'today', 'reminders', 'next', 'projects'], hide: {}, wide: {} }, desktop: { order: KEYS.slice(), hide: {}, wide: { stats: 1, brief: 1, projects: 1 } } };
+  var KEYS = ['stats', 'brief', 'today', 'next', 'reminders', 'projects', 'insights', 'focus', 'nextmeet', 'load', 'conflicts', 'people', 'away', 'overdue', 'ask'];
+  var DEF = { phone: { order: ['brief', 'nextmeet', 'stats', 'insights', 'today', 'focus', 'reminders', 'overdue', 'conflicts', 'load', 'people', 'away', 'next', 'projects', 'ask'], hide: {}, wide: {} }, desktop: { order: KEYS.slice(), hide: {}, wide: { stats: 1, brief: 1, projects: 1, insights: 1 } } };
   function layoutFor(mode) {
     var pv = null; try { pv = JSON.parse(decodeURIComponent((location.hash.match(/pv=([^&]+)/) || [])[1] || 'null')) } catch (e) { }
     var src = (pv || D.ceoLayout || {})[mode] || {}, d = DEF[mode], old = D.ceoTiles || {};
     var order = (src.order || d.order).filter(function (k) { return KEYS.indexOf(k) >= 0 }); KEYS.forEach(function (k) { if (order.indexOf(k) < 0) order.push(k) });
     var hide = src.hide || Object.assign({}, d.hide, old.brief === false ? { brief: 1 } : {}, old.projects === false ? { projects: 1 } : {});
     return { order: order, hide: hide, wide: src.wide || d.wide };
+  }
+
+  /* ── on-device intelligence for the extra tiles (no data leaves the page) ── */
+  var X = {
+    endOf: function (e) { return (+e.start || 0) + (+e.dur || 60) },
+    timed: function (list) { return list.filter(function (e) { return !e.allDay }).sort(function (a, b) { return a.start - b.start }) },
+    gaps: function (list, from, to) { var t = X.timed(list), cur = from, out = []; t.forEach(function (e) { if (e.start > cur) out.push([cur, Math.min(e.start, to)]); cur = Math.max(cur, X.endOf(e)) }); if (cur < to) out.push([cur, to]); return out.filter(function (g) { return g[1] - g[0] >= 15 }) },
+    clashes: function (list) { var t = X.timed(list), c = []; for (var i = 0; i < t.length; i++) for (var j = i + 1; j < t.length; j++) if (t[j].start < X.endOf(t[i])) c.push([t[i], t[j]]); return c },
+    who: function (e) { return [].concat(e.with || [], e.people || []).filter(Boolean).map(function (p) { return typeof p === 'string' ? p : (p.name || '') }).filter(Boolean) },
+    bar: function (v, max, lbl, val) { var w = max ? Math.round(v / max * 100) : 0; return '<div class="xb"><span>' + esc(lbl) + '</span><i><em style="width:' + w + '%"></em></i><b>' + esc(val) + '</b></div>' }
+  };
+  function extraTiles(today, todays, nowMin, tasks) {
+    var fa = LANG === 'fa', t = function (f, e) { return fa ? f : e };
+    var days = []; for (var i = 0; i < 7; i++) { var d = add(today, i); days.push({ d: d, list: eventsOn(d) }) }
+    var hrs = days.map(function (x) { return X.timed(x.list).reduce(function (s, e) { return s + (+e.dur || 60) }, 0) / 60 });
+    var maxH = Math.max.apply(null, hrs.concat([1])), busiest = hrs.indexOf(Math.max.apply(null, hrs));
+    var gapsToday = X.gaps(todays, Math.max(nowMin, 8 * 60), 19 * 60), best = gapsToday.slice().sort(function (a, b) { return (b[1] - b[0]) - (a[1] - a[0]) })[0];
+    var clashes = []; days.forEach(function (x) { X.clashes(x.list).forEach(function (c) { clashes.push({ d: x.d, a: c[0], b: c[1] }) }) });
+    var nextEv = X.timed(todays).filter(function (e) { return e.start >= nowMin })[0];
+    var chain = 0, run = 0, prevEnd = -1; X.timed(todays).forEach(function (e) { run = e.start - prevEnd <= 5 ? run + 1 : 1; chain = Math.max(chain, run); prevEnd = X.endOf(e) });
+    var overdue = tasks.filter(function (k) { return k.due && parse(k.due) < today && !k.done });
+    var cnt = {}; days.forEach(function (x) { x.list.forEach(function (e) { X.who(e).forEach(function (p) { cnt[p] = (cnt[p] || 0) + 1 }) }) });
+    var top = Object.keys(cnt).sort(function (a, b) { return cnt[b] - cnt[a] }).slice(0, 5);
+    var away = []; for (var j = 0; j < 30; j++) { var dd = add(today, j); eventsOn(dd).forEach(function (e) { if (e.cat === 'away' || e.cat === 'travel') away.push({ d: dd, e: e }) }) }
+    var wk = ['S', 'M', 'T', 'W', 'T', 'F', 'S'], wkFa = ['ی', 'د', 'س', 'چ', 'پ', 'ج', 'ش'];
+    var ins = [];
+    if (hrs[busiest] > 0) ins.push(t('شلوغ‌ترین روز هفته: ', 'Busiest day this week: ') + dayLabel(days[busiest].d) + ' (' + n(Math.round(hrs[busiest] * 10) / 10) + t(' ساعت جلسه)', 'h of meetings)'));
+    if (chain >= 3) ins.push(t('امروز ' + n(chain) + ' جلسه‌ی پشت‌سرهم دارید؛ بین آن‌ها استراحت کوتاه بگذارید.', n(chain) + ' back-to-back meetings today — plan a short break.'));
+    if (clashes.length) ins.push(t(n(clashes.length) + ' تداخل در ۷ روز آینده هست.', n(clashes.length) + ' overlapping meetings in the next 7 days.'));
+    if (best) ins.push(t('بهترین زمان آزاد امروز: ', 'Best free time today: ') + '\u2066' + hm(best[0]) + '–' + hm(best[1]) + '\u2069');
+    if (overdue.length) ins.push(t(n(overdue.length) + ' یادآور از موعدش گذشته است.', n(overdue.length) + ' reminders are overdue.'));
+    var noLoc = X.timed(todays).filter(function (e) { return e.cat !== 'call' && !e.loc && e.start >= nowMin }).length;
+    if (noLoc) ins.push(t(n(noLoc) + ' جلسه‌ی امروز مکان مشخص ندارد.', n(noLoc) + ' of today’s meetings have no place set.'));
+    var weekTotal = hrs.reduce(function (a, b) { return a + b }, 0); if (weekTotal > 25) ins.push(t('بار جلسات این هفته بالاست (' + n(Math.round(weekTotal)) + ' ساعت).', 'Heavy meeting week (' + n(Math.round(weekTotal)) + ' h).'));
+    if (!ins.length) ins.push(t('هفته‌ی متعادلی پیش رو دارید.', 'A balanced week ahead.'));
+    var card = function (cls, h2, hint, body) { return '<section class="card x ' + cls + '"><h2>' + h2 + '</h2>' + (hint ? '<p class="hint">' + hint + '</p>' : '') + body + '</section>' };
+    var mins = nextEv ? nextEv.start - nowMin : 0;
+    return {
+      insights: function () { return card('xi', '✦ ' + t('بینش‌های هوشمند', 'Smart insights'), t('تحلیل خودکار روی همین دستگاه', 'Analysed on this device'), '<ul class="xl">' + ins.map(function (s) { return '<li dir="auto">' + esc(s) + '</li>' }).join('') + '</ul>') },
+      focus: function () { return card('', t('زمان‌های آزاد امروز', 'Free time today'), t('برای تماس یا تمرکز', 'For a call or focused work'), gapsToday.length ? gapsToday.slice(0, 5).map(function (g) { return X.bar(g[1] - g[0], 240, '\u2066' + hm(g[0]) + '–' + hm(g[1]) + '\u2069', n(Math.round((g[1] - g[0]) / 15) * 15) + t(' دقیقه', 'm')) }).join('') : '<p class="empty">' + t('امروز وقت آزادی نمانده.', 'No free time left today.') + '</p>') },
+      nextmeet: function () { return card('xn', t('جلسه‌ی بعدی', 'Next meeting'), '', nextEv ? '<div class="xbig">' + (mins < 60 ? n(mins) + t(' دقیقه دیگر', ' min') : hm(nextEv.start)) + '</div><div class="ttl" dir="auto">' + esc(O().privacy ? t('مشغول', 'Busy') : nextEv.title || '—') + '</div><div class="meta" dir="auto">' + (O().privacy ? '' : [nextEv.loc ? esc(nextEv.loc) : '', X.who(nextEv).length ? esc(X.who(nextEv).join('، ')) : ''].filter(Boolean).join(' · ')) + '</div>' : '<p class="empty">' + t('جلسه‌ی دیگری امروز نیست.', 'No more meetings today.') + '</p>') },
+      load: function () { return card('', t('بار کاری هفته', 'Week load'), t('ساعت جلسه در هر روز', 'Meeting hours per day'), days.map(function (x, k) { return X.bar(hrs[k], maxH, (fa ? wkFa : wk)[x.d.getDay()] + ' ' + n(x.d.getDate()), n(Math.round(hrs[k] * 10) / 10)) }).join('')) },
+      conflicts: function () { return card('', t('تداخل‌ها', 'Conflicts'), t('۷ روز آینده', 'Next 7 days'), clashes.length ? clashes.slice(0, 5).map(function (c) { return '<div class="xc"><small>' + esc(dayLabel(c.d)) + ' · ' + hm(c.b.start) + '</small><span dir="auto">' + esc(O().privacy ? t('دو جلسه', 'Two meetings') : (c.a.title || '—') + ' ↔ ' + (c.b.title || '—')) + '</span></div>' }).join('') : '<p class="empty">' + t('تداخلی نیست.', 'No conflicts.') + '</p>') },
+      people: function () { return card('', t('افراد این هفته', 'People this week'), t('بیشترین جلسه با', 'Met most often'), top.length && !O().privacy ? top.map(function (p) { return X.bar(cnt[p], cnt[top[0]], p, n(cnt[p])) }).join('') : '<p class="empty">' + t('نامی ثبت نشده.', 'No names recorded.') + '</p>') },
+      away: function () { return card('', t('سفر و خارج از دفتر', 'Travel & away'), t('۳۰ روز آینده', 'Next 30 days'), away.length ? away.slice(0, 6).map(function (a) { return '<div class="xc"><small>' + esc(dayLabel(a.d)) + '</small><span dir="auto">' + esc(O().privacy ? t('خارج از دفتر', 'Out of office') : a.e.title || '—') + '</span></div>' }).join('') : '<p class="empty">' + t('سفری برنامه‌ریزی نشده.', 'Nothing planned.') + '</p>') },
+      overdue: function () { return card('', t('یادآورهای عقب‌افتاده', 'Overdue reminders'), '', overdue.length ? overdue.slice(0, 6).map(function (k) { return '<div class="xc"><small>' + esc(k.due) + '</small><span dir="auto">' + esc(k.title || '—') + '</span></div>' }).join('') : '<p class="empty">' + t('همه به‌روز است.', 'All up to date.') + '</p>') },
+      ask: function () { return card('xa', '✦ ' + t('دستیار هوش مصنوعی', 'AI assistant'), t('دستیار VERTEX روی همین دستگاه اجرا می‌شود؛ چیزی به سرور ارسال نمی‌شود.', 'The VERTEX assistant runs on this device; nothing is sent to a server.'), '<button class="pill dark" type="button" id="xaOpen">' + t('پرسیدن از دستیار', 'Ask the assistant') + '</button>') }
+    };
   }
   var _rz; addEventListener('resize', function () { clearTimeout(_rz); _rz = setTimeout(function () { if (D) render() }, 200) });
   addEventListener('hashchange', function () { if (D) render() });
@@ -131,6 +180,7 @@ html.ceo-dark{filter:invert(1) hue-rotate(180deg);background:#fff}html.ceo-dark 
     var tasks = (D.tasks || []).slice().sort(function (a, b) { return (a.due || '9') < (b.due || '9') ? -1 : 1 });
     var nextEv = todays.filter(function (e) { return !e.allDay && e.start >= nowMin })[0];
     var h = new Date().getHours(), greet = h < 12 ? 'Good morning' : h < 17 ? 'Good afternoon' : 'Good evening';
+    var XT = extraTiles(today, todays, nowMin, tasks);
     var SEC = {
       stats: function () { return '<div class="stats">' + '<div class="stat"><small>' + T('Meetings today') + '</small><b>' + n(todays.length) + '</b></div><div class="stat"><small>' + T('This week') + '</small><b>' + n(week + todays.length) + '</b></div>' + '<div class="stat"><small>' + T('Reminders open') + '</small><b>' + n(tasks.length) + '</b></div><div class="stat"><small>' + T('Next') + '</small><b style="font-size:24px">' + (nextEv ? hm(nextEv.start) : '—') + '</b></div></div>' },
       brief: function () { return window.AideSmart ? '<section class="card smart"><h2>' + T('Smart brief') + '</h2><p class="brief" dir="auto">' + esc(AideSmart.brief({ todays: todays, nowMin: nowMin, due: tasks.filter(function (t) { return t.due && parse(t.due) <= today }).length, overdue: tasks.filter(function (t) { return t.due && parse(t.due) < today }).length }, LANG === 'fa')) + '</p></section>' : '' },
@@ -139,6 +189,7 @@ html.ceo-dark{filter:invert(1) hue-rotate(180deg);background:#fff}html.ceo-dark 
       reminders: function () { return '<section class="card rem"><h2>' + T('Reminders') + '</h2><p class="hint"></p>' + (tasks.length ? tasks.map(function (t) { var od = t.due && parse(t.due) < today; return '<div class="task"><span class="dot p-' + esc(t.pri || '') + '"></span><div><div class="ttl" dir="auto">' + esc(t.title) + '</div><div class="meta">' + (t.due ? (od ? T('overdue') : T('due')) + ' · ' + esc(dayLabel(parse(t.due))) : '') + (t.owner ? ' · ' + esc(t.owner) : '') + '</div></div></div>' }).join('') : '<p class="empty">' + T('No open reminders.') + '</p>') + '</section>' },
       projects: function () { return window.AideSmart ? '<section class="card proj"><h2>' + T('Project control') + '</h2><p class="hint">' + (AideSmart.projects ? T('Actual progress · the tick marks where it should be today') + ' · ' + AideSmart.projects.total + ' ' + T('projects') + ' · ' + AideSmart.projects.late + ' ' + T('behind') : '') + '</p>' + AideSmart.projectRows(99, LANG === 'fa') + '</section>' : '' }
     };
+    Object.keys(XT).forEach(function (k) { SEC[k] = XT[k] });
     var mode = innerWidth < 700 ? 'phone' : 'desktop', L = layoutFor(mode);
     if (L.order.indexOf('projects') >= 0 && !L.hide.projects && window.AideSmart && !AideSmart.projects) AideSmart.onProjects(render);
     function tilesHTML() { return '<div class="tiles ' + mode + '">' + L.order.filter(function (k) { return SEC[k] && !L.hide[k] }).map(function (k) { return '<div class="tile t-' + k + (L.wide[k] ? ' wide' : '') + '">' + SEC[k]() + '</div>' }).join('') + '</div>' }
@@ -151,6 +202,7 @@ html.ceo-dark{filter:invert(1) hue-rotate(180deg);background:#fff}html.ceo-dark 
       '<p class="foot">' + T('Read-only view prepared by your assistant') + ' · ' + T('Updated') + ' ' + hm(nowMin) + '</p>';
     app.querySelectorAll('.seg button').forEach(function (b) { b.onclick = function () { view = b.dataset.v; render() } });
     document.getElementById('rf').onclick = load;
+    var xa = document.getElementById('xaOpen'); if (xa) xa.onclick = function () { if (window.__vxAI) { var f = document.getElementById('vxaiFab'); if (f) f.click(); return } var sc = document.createElement('script'); sc.src = 'https://danialmor.github.io/VERTEX/shared/ai/ai.js'; sc.onload = function () { setTimeout(function () { var f = document.getElementById('vxaiFab'); if (f) f.click() }, 400) }; document.body.appendChild(sc) };
   }
   function fail(msg, sub) { app.innerHTML = '<div class="err"><h2>' + esc(T(msg)) + '</h2><p class="lead">' + esc(T(sub || '')) + '</p></div>' }
   function load() {
