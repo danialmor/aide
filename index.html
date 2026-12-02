@@ -7064,7 +7064,7 @@ window.AidePalettes = [{"id":"acomodo","name":"Acomodo","light":{"ac-crema":"#fa
   };
 
   /* ══ SETTINGS — Sintonía for appearance + preferences ═════════════ */
-  const stab = { v: 'look' }, oldSettings = A.views.settings;
+  const stab = { v: 'look' }, oldSettings = A.views.settings; A._settingsTab = stab;
   const WK = { es: 0, en: 5, fr: 6 }, LOCK = { todos: 5, equipo: 15, nadie: 0 }, inv = o => Object.fromEntries(Object.entries(o).map(([k, v]) => [v, k]));
   const SW = { 'sn-l-inicio': 'hour24', 'sn-l-auto': 'persian', 'sn-l-orto': 'hijri', 'sn-l-avisos': 'remindersOn', 'sn-l-correo': 'desktop', 'sn-l-movil': 'vibrate', 'sn-l-sonido': 'sound' };
   function sintonia(root) {
@@ -7959,6 +7959,7 @@ window.AidePalettes = [{"id":"acomodo","name":"Acomodo","light":{"ac-crema":"#fa
   <script src="./js/flipclock.js?v=2"></script>
   <script src="./js/template-frames.js?v=5"></script>
   <script src="./js/customizable-tabs.js?v=7"></script>
+  <script src="./js/settings-tabs.js?v=1"></script>
   <script>
     Aide.boot();
   </script>

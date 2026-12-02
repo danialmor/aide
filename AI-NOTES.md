@@ -107,3 +107,8 @@ the design decisions and anything that speeds up the next session.**
 - Settings → Appearance: the Settings card (sintonia) now sits in the start corner and the tab list sits beside it
   (`.aide-look-grid`, both 580px tall; stacks under 1100px). Tab list redesigned in `js/customizable-tabs.js`:
   38px pill rows with switch toggles, count badge, short intro, "نمایش همه". Rows wrap in a responsive grid.
+- Settings split into 7 tabs so each fits one screen (no scroll): Appearance · Language · Calendar · Holidays ·
+  Profile · Schedule & security · Storage & backup. `js/settings-tabs.js` wraps the final settings render, sets the
+  base tab through `A._settingsTab` (exposed in the settings view) and keeps only that tab's cards; the recovery card
+  now shows only under Storage & backup. Compact rows (hints clamped to 2 lines); `.page` overflow hidden on settings
+  for desktop ≥1100×700.
