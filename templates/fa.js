@@ -192,7 +192,7 @@
   var FA = LANG === 'fa', P = FA ? P_FA : P_EN, W = FA ? W_FA : W_EN, SHORT = FA ? SHORT_FA : SHORT_EN;
   var keys = Object.keys(P).sort(function (a, b) { return b.length - a.length });
   var reW = new RegExp('(^|[^A-Za-zÁÉÍÓÚáéíóúñÑü])(' + Object.keys(W).sort(function (a, b) { return b.length - a.length }).map(function (k) { return k.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') }).join('|') + ')(?=$|[^A-Za-zÁÉÍÓÚáéíóúñÑü])', 'g');
-  var FD = '۰۱۲۳۴۵۶۷۸۹';
+  var FD = '0123456789';
   function digits(s) { return s.replace(/\d/g, function (d) { return FD[d] }) }
   function tr(s) {
     var t = s.trim(); if (!t || !/[A-Za-zÁÉÍÓÚáéíóúñ]/.test(t)) return FA && /\d/.test(s) ? digits(s) : s;
@@ -221,7 +221,7 @@
   function mIdx(w) { w = (w || '').toLowerCase().replace(/\.$/, ''); var i = GM.indexOf(w); if (i < 0) i = GES.indexOf(w); if (i < 0) i = GMS.indexOf(w.slice(0, 3)); if (i < 0) i = ['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'].indexOf(w.slice(0, 3)); return i }
   var YEAR = new Date().getFullYear();
   function jName(m) { return (FA ? JM_FA : JM_EN)[m - 1] }
-  function num(n) { return FA ? String(n).replace(/\d/g, function (d) { return '۰۱۲۳۴۵۶۷۸۹'[d] }) : String(n) }
+  function num(n) { return FA ? String(n).replace(/\d/g, function (d) { return '0123456789'[d] }) : String(n) }
   var MW = '(January|February|March|April|May|June|July|August|September|October|November|December|Jan|Feb|Mar|Apr|Jun|Jul|Aug|Sep|Sept|Oct|Nov|Dec|enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|octubre|noviembre|diciembre|ene|abr|ago|dic)';
   function shamsi(str) {
     if (!JAL || !str) return str;

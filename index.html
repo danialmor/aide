@@ -2444,21 +2444,21 @@ select { background-color: var(--paper); color: var(--ink); }
   const A = window.Aide, { h, date: D } = A;
   const fJ = new Intl.DateTimeFormat('en-u-ca-persian-nu-latn', { year: 'numeric', month: 'numeric', day: 'numeric', timeZone: 'UTC' });
   const fH = new Intl.DateTimeFormat('en-u-ca-islamic-umalqura-nu-latn', { year: 'numeric', month: 'numeric', day: 'numeric', timeZone: 'UTC' });
-  const fFa = new Intl.DateTimeFormat('fa-IR-u-ca-persian', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
-  const fFaM = new Intl.DateTimeFormat('fa-IR-u-ca-persian', { month: 'long', year: 'numeric', timeZone: 'UTC' });
-  const fFaD = new Intl.DateTimeFormat('fa-IR-u-ca-persian', { day: 'numeric', timeZone: 'UTC' });
+  const fFa = new Intl.DateTimeFormat('fa-IR-u-ca-persian-nu-latn', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+  const fFaM = new Intl.DateTimeFormat('fa-IR-u-ca-persian-nu-latn', { month: 'long', year: 'numeric', timeZone: 'UTC' });
+  const fFaD = new Intl.DateTimeFormat('fa-IR-u-ca-persian-nu-latn', { day: 'numeric', timeZone: 'UTC' });
   const mem = { j: new Map(), h: new Map() };
   const parts = (f, n) => { const o = {}; f.formatToParts(new Date(n * 864e5 + 432e5)).forEach(p => { if (p.type === 'year' || p.type === 'month' || p.type === 'day') o[p.type[0]] = +p.value; }); return o; };
   D.jalali = n => { let v = mem.j.get(n); if (!v) { v = parts(fJ, n); mem.j.set(n, v); } return v; };         // {y, m, d}
   D.hijri = n => { let v = mem.h.get(n); if (!v) { v = parts(fH, n); mem.h.set(n, v); } return v; };
-  D.faNum = x => String(x).replace(/\d/g, d => '۰۱۲۳۴۵۶۷۸۹'[d]);
+  D.faNum = x => String(x).replace(/\d/g, d => '0123456789'[d]);
   D.faDate = n => fFa.format(new Date(n * 864e5 + 432e5));          // ۱ آبان ۱۴۰۵
   D.faMonth = n => fFaM.format(new Date(n * 864e5 + 432e5));        // آبان ۱۴۰۵
   D.faDay = n => fFaD.format(new Date(n * 864e5 + 432e5));          // ۱
   D.jalaliMonthStart = n => { let s = n; for (let i = 0; i < 32 && D.jalali(s - 1).m === D.jalali(n).m; i++) s--; return s; };
   D.jalaliMonthLen = start => { let e = start; const m = D.jalali(start).m; while (D.jalali(e + 1).m === m) e++; return e - start + 1; };
   D.addJalaliMonths = (n, k) => { let s = D.jalaliMonthStart(n); for (let i = 0; i < Math.abs(k); i++) s = k > 0 ? s + D.jalaliMonthLen(s) : D.jalaliMonthStart(s - 1); return s; };
-  const fMonthShort = new Intl.DateTimeFormat('fa-IR-u-ca-persian', { month: 'long', timeZone: 'UTC' });
+  const fMonthShort = new Intl.DateTimeFormat('fa-IR-u-ca-persian-nu-latn', { month: 'long', timeZone: 'UTC' });
   /* ── one calendar for the whole site ──────────────────────────────────
      S.calSystem 'gregorian' | 'jalali' decides how EVERY view names its days and months (day, week, month, year,
      agenda, Today). Digits are Latin by default (S.digits 'persian' gives ۱۲۳). Weekday names turn Persian with Shamsi. */

@@ -79,8 +79,8 @@ h1{font-size:clamp(34px,5vw,54px);font-weight:600;letter-spacing:-.035em;line-he
     var loc = (LANG === 'fa' ? 'fa-IR' : 'en-GB') + (D && D.calSystem === 'gregorian' ? '-u-ca-gregory' : '-u-ca-persian');
     try { return new Intl.DateTimeFormat(loc, { weekday: 'long', day: 'numeric', month: 'long' }).format(d) } catch (e) { return d.toDateString() }
   }
-  var hm = function (m) { m = +m || 0; var s = String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0'); return LANG === 'fa' ? s.replace(/\d/g, function (x) { return '۰۱۲۳۴۵۶۷۸۹'[x] }) : s };
-  var n = function (x) { return LANG === 'fa' ? String(x).replace(/\d/g, function (d) { return '۰۱۲۳۴۵۶۷۸۹'[d] }) : String(x) };
+  var hm = function (m) { m = +m || 0; var s = String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0'); return LANG === 'fa' ? s.replace(/\d/g, function (x) { return '0123456789'[x] }) : s };
+  var n = function (x) { return LANG === 'fa' ? String(x).replace(/\d/g, function (d) { return '0123456789'[d] }) : String(x) };
   /* simple recurrence: daily / weekly / monthly / yearly with optional interval and end date */
   function occurs(e, day) {
     var s = parse(e.date); if (day < s) return false;

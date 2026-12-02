@@ -119,3 +119,4 @@ the design decisions and anything that speeds up the next session.**
   `js/global-fixes.js` rewrites any Persian/Arabic-Indic digit in text, attributes and inputs (MutationObserver),
   also inside template iframes (`templates/fa.js` calls `parent.AideLatinDigits`) and on `ceo.html`.
 - Today: the board header (hint + Reset/Saved) is moved into the page top bar beside the title (`.ac-cab-in-top`).
+- Digits v2: removed Persian-digit output at the source (D.faNum, templates/fa.js FD/num, ceo.html n/hm) and added -nu-latn to every fa-IR Intl format; the observer and the template translator were fighting.
