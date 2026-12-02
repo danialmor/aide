@@ -79,12 +79,12 @@
       /* La fecha de «hoy» y la hora de la línea de «ahora» son de ejemplo, para que
          la demostración se vea siempre igual. Con velocidad: 0 la línea queda quieta;
          para el calendario real, pásale tus eventos con `eventos` y la hora con `ahora`. */
-      hoy: [2026, 10, 14],
-      ahora: 10 * 60 + 42,
-      velocidad: 1.2,
+      hoy: [new Date().getFullYear(), new Date().getMonth() + 1, new Date().getDate()],   // AIDE: real today (month 1–12)
+      ahora: new Date().getHours() * 60 + new Date().getMinutes(),
+      velocidad: 1 / 60,   // AIDE: real time (one minute per minute)
       // alCambiar: eventos => fetch('/agenda', { method: 'POST', body: JSON.stringify(eventos) }),
     });
   </script>
-<script src="../fa.js?v=12"></script>
+<script src="../fa.js?v=13"></script>
 </body>
 </html>

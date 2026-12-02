@@ -110,8 +110,8 @@
     'Arrastra el dial · rueda para afinar · Esc reinicia':'صفحه را بچرخانید · چرخ برای تنظیم دقیق · Esc برای شروع دوباره',
     'Sacar el pan del horno':'بیرون آوردن نان از فر','¡Se acabó el tiempo!':'زمان تمام شد!','Temporizador de dial':'زمان‌سنج گرد','Tiempo restante':'زمان باقی‌مانده',
     'Tiempos habituales':'زمان‌های رایج','Un minuto menos':'یک دقیقه کمتر','Un minuto más':'یک دقیقه بیشتر','Reiniciar (Esc)':'از نو (Esc)','Iniciar':'شروع',
-    'Llegada':'رفت','Salida':'برگشت','Agrega fecha':'افزودن تاریخ','Atajos':'میان‌برها','Este fin de semana':'این آخر هفته','Próximos 7 días':'۷ روز آینده',
-    'Próximos 14 días':'۱۴ روز آینده','Este mes':'این ماه','Elige el día de llegada':'روز رفت را انتخاب کنید','Elige el día de salida':'روز برگشت را انتخاب کنید',
+    'Llegada':'رفت','Salida':'برگشت','Agrega fecha':'افزودن تاریخ','Atajos':'میان‌برها','Este fin de semana':'این آخر هفته','Próximos 7 días':'7 روز آینده',
+    'Próximos 14 días':'14 روز آینده','Este mes':'این ماه','Elige el día de llegada':'روز رفت را انتخاب کنید','Elige el día de salida':'روز برگشت را انتخاب کنید',
     'Borrar':'پاک کردن','Aplicar':'اعمال','Elegir llegada y salida':'انتخاب رفت و برگشت','Mes anterior':'ماه قبل','Mes siguiente':'ماه بعد','Re Pág':'PgUp','Av Pág':'PgDn',
     'Horario de atención':'ساعات پاسخ‌گویی','Disponibilidad semanal':'حضور هفتگی','semanales':'در هفته','En palabras':'به زبان ساده','Pintar':'رنگ‌کردن',
     'Mayús':'Shift','borra mientras arrastras':'هنگام کشیدن پاک می‌کند','Copiar a los demás días':'کپی به روزهای دیگر','Deshacer':'واگرد','Vaciar semana':'خالی کردن هفته',
@@ -156,11 +156,11 @@
     'Bloque de lectura (libre)':'زمان مطالعه (آزاد)','Clase de pilates':'کلاس پیلاتس','Demo con el cliente':'دمو با مشتری','Llamada con el proveedor':'تماس با تأمین‌کننده','Almuerzo en casa':'ناهار در خانه',
     'Revisar las facturas del hogar':'بررسی قبض‌های خانه','Compra semanal':'خرید هفتگی','Choques':'تداخل‌ها','Sin choques':'بدون تداخل',
     'Los calendarios caben uno al lado del otro. Ya puedes exportar el unido.':'تقویم‌ها با هم جور هستند. حالا می‌توانید نسخه‌ی یکپارچه را خروجی بگیرید.','Suelta tus .ics':'فایل‌های ‎.ics را اینجا رها کنید',
-    'Calendarios y semana':'تقویم‌ها و هفته','Calendarios':'تقویم‌ها','Agenda de la semana':'برنامه‌ی هفته','1 choque':'۱ تداخل','Hora de origen':'ساعت مبدأ',
+    'Calendarios y semana':'تقویم‌ها و هفته','Calendarios':'تقویم‌ها','Agenda de la semana':'برنامه‌ی هفته','1 choque':'1 تداخل','Hora de origen':'ساعت مبدأ',
     'Asesoría inicial':'مشاوره‌ی اولیه','Una primera conversación para conocer tu proyecto y ver por dónde partir.':'گفت‌وگوی اول برای شناخت پروژه‌ی شما و انتخاب نقطه‌ی شروع.','Videollamada':'تماس تصویری',
     'Equipo de diseño':'تیم طراحی','Te atiende':'پاسخ‌گو','Elige día y hora':'روز و ساعت را انتخاب کنید','Confirmar':'تأیید','Elige una hora':'یک ساعت انتخاب کنید','Reservado':'رزرو شد',
     'Agregar al calendario':'افزودن به تقویم','Agendar otra':'رزرو دیگر','Servicio':'خدمت','Elegir día':'انتخاب روز','Elegir hora':'انتخاب ساعت',
-    'cobros este mes':'پرداخت در این ماه','Cobros por semana':'پرداخت‌ها در هفته','La semana 3 es la más cargada':'هفته‌ی ۳ شلوغ‌ترین است','Total al mes':'جمع ماهانه',
+    'cobros este mes':'پرداخت در این ماه','Cobros por semana':'پرداخت‌ها در هفته','La semana 3 es la más cargada':'هفته‌ی 3 شلوغ‌ترین است','Total al mes':'جمع ماهانه',
     'Toca un círculo para cancelarlo':'برای لغو، روی دایره بزنید','Ahorras al año':'صرفه‌جویی سالانه','Próximo cobro':'پرداخت بعدی','Analítica':'آنالیتیکس','Almacenamiento':'فضای ذخیره',
     'Correo':'ایمیل','Respaldos':'پشتیبان‌گیری','Hospedaje':'هاست','Dominio':'دامنه','Periodo del total':'دوره‌ی جمع','Servicios con cobro este mes':'خدمات با پرداخت در این ماه',
     'Calendario de cobros de las suscripciones':'تقویم پرداخت اشتراک‌ها','Hora local (GMT−3)':'ساعت محلی (GMT−3)','Hora':'ساعت','hora':'ساعت','Expresión de repetición':'عبارت تکرار'
@@ -195,6 +195,7 @@
   var FD = '0123456789';
   function digits(s) { return s.replace(/\d/g, function (d) { return FD[d] }) }
   function tr(s) {
+    if (JAL) s = shamsi(s);   // Shamsi first, while month names are still Latin/Spanish
     var t = s.trim(); if (!t || !/[A-Za-zÁÉÍÓÚáéíóúñ]/.test(t)) return FA && /\d/.test(s) ? digits(s) : s;
     if (Object.prototype.hasOwnProperty.call(P, t)) return s.replace(t, P[t]);
     if (Object.prototype.hasOwnProperty.call(SHORT, t)) return s.replace(t, SHORT[t]);
@@ -202,7 +203,6 @@
     for (var i = 0; i < keys.length; i++) if (keys[i].length > 6 && out.indexOf(keys[i]) >= 0) out = out.split(keys[i]).join(P[keys[i]]);
     out = out.replace(reW, function (m, pre, w) { return pre + W[w] });
     out = out.replace(/ {2,}/g, ' ').replace(/ ([,.:·])/g, '$1');
-    out = shamsi(out);
     return FA ? digits(out) : out;
   }
 
@@ -225,12 +225,14 @@
   var MW = '(January|February|March|April|May|June|July|August|September|October|November|December|Jan|Feb|Mar|Apr|Jun|Jul|Aug|Sep|Sept|Oct|Nov|Dec|enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|octubre|noviembre|diciembre|ene|abr|ago|dic)';
   function shamsi(str) {
     if (!JAL || !str) return str;
+    // 4 – 6 Dec (2026): a day range inside one month
+    str = str.replace(new RegExp('\\b(\\d{1,2})\\s*([–-])\\s*(\\d{1,2})\\s+' + MW + '\\.?(?:\\s+(\\d{4}))?\\b', 'gi'), function (m, d1, dash, d2, mo, y) { var i = mIdx(mo); if (i < 0) return m; var Y = +(y || YEAR), a = g2j(Y, i + 1, +d1), b = g2j(Y, i + 1, +d2); return (a[1] === b[1] ? num(a[2]) : num(a[2]) + ' ' + jName(a[1])) + ' ' + dash + ' ' + num(b[2]) + ' ' + jName(b[1]) + (y ? ' ' + num(b[0]) : '') });
     // 14 October 2026 / 14 Oct
-    str = str.replace(new RegExp('\\b(\\d{1,2})\\s+' + MW + '\\.?(?:\\s+(\\d{4}))?\\b', 'g'), function (m, d, mo, y) { var i = mIdx(mo); if (i < 0) return m; var j = g2j(+(y || YEAR), i + 1, +d); return num(j[2]) + ' ' + jName(j[1]) + (y ? ' ' + num(j[0]) : '') });
+    str = str.replace(new RegExp('\\b(\\d{1,2})\\s+(?:de\\s+)?' + MW + '\\.?(?:\\s+(?:de\\s+)?(\\d{4}))?\\b', 'gi'), function (m, d, mo, y) { var i = mIdx(mo); if (i < 0) return m; var j = g2j(+(y || YEAR), i + 1, +d); return num(j[2]) + ' ' + jName(j[1]) + (y ? ' ' + num(j[0]) : '') });
     // October 14, 2026
-    str = str.replace(new RegExp('\\b' + MW + '\\.?\\s+(\\d{1,2})(?:,\\s*(\\d{4}))?\\b', 'g'), function (m, mo, d, y) { var i = mIdx(mo); if (i < 0) return m; var j = g2j(+(y || YEAR), i + 1, +d); return num(j[2]) + ' ' + jName(j[1]) + (y ? ' ' + num(j[0]) : '') });
+    str = str.replace(new RegExp('\\b' + MW + '\\.?\\s+(\\d{1,2})(?:,\\s*(\\d{4}))?\\b', 'gi'), function (m, mo, d, y) { var i = mIdx(mo); if (i < 0) return m; var j = g2j(+(y || YEAR), i + 1, +d); return num(j[2]) + ' ' + jName(j[1]) + (y ? ' ' + num(j[0]) : '') });
     // October 2026 (month header) → the two Shamsi months it spans
-    str = str.replace(new RegExp('\\b' + MW + '\\s+(\\d{4})\\b', 'g'), function (m, mo, y) { var i = mIdx(mo); if (i < 0) return m; var a = g2j(+y, i + 1, 1), b = g2j(+y, i + 1, 28); return jName(a[1]) + ' – ' + jName(b[1]) + ' ' + num(b[0]) });
+    str = str.replace(new RegExp('\\b' + MW + '\\s+(?:de\\s+)?(\\d{4})\\b', 'gi'), function (m, mo, y) { var i = mIdx(mo); if (i < 0) return m; var a = g2j(+y, i + 1, 1), b = g2j(+y, i + 1, 28); return jName(a[1]) + ' – ' + jName(b[1]) + ' ' + num(b[0]) });
     return str;
   }
   // day cells: their label holds the full date, so the visible day number can be converted exactly
@@ -245,6 +247,19 @@
       while ((n = w.nextNode())) { if (n.nodeValue.trim() === String(gd) || n.nodeValue.trim() === num(gd)) { n.nodeValue = n.nodeValue.replace(/\S+/, num(j[2])); el.dataset.jd = '1'; break } }
     });
   }
+  // headers where the month and the year sit in separate elements (e.g. <span>December</span><span>2026</span>)
+  function shamsiHeaders() {
+    if (!JAL) return;
+    [].forEach.call(document.querySelectorAll('h1,h2,h3,p,div,span,header'), function (el) {
+      if (el.children.length > 4 || el.children.length < 1) return;
+      var txt = (el.textContent || '').replace(/\s+/g, ' ').trim(), m = new RegExp('^' + MW + '\\s*(?:de\\s+)?(\\d{4})$', 'i').exec(txt); if (!m) return;
+      var i = mIdx(m[1]); if (i < 0) return;
+      var a = g2j(+m[2], i + 1, 1), b = g2j(+m[2], i + 1, 28), tw = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), n, done = 0;
+      while ((n = tw.nextNode())) { var v = n.nodeValue.trim(); if (!v) continue;
+        if (!done && new RegExp('^' + MW + '$', 'i').test(v)) { n.nodeValue = n.nodeValue.replace(v, jName(a[1]) + (a[1] !== b[1] ? ' – ' + jName(b[1]) : '')); done = 1 }
+        else if (/^\d{4}$/.test(v)) n.nodeValue = num(b[0]); }
+    });
+  }
   var busy = false;
   function walk(node) {
     if (node.nodeType === 3) { var p = node.parentNode; if (!p || /^(SCRIPT|STYLE|TEXTAREA|CODE)$/.test(p.nodeName) || p.isContentEditable) return; var v = node.nodeValue, n = tr(v); if (n !== v) node.nodeValue = n; return }
@@ -252,11 +267,11 @@
     ['placeholder', 'aria-label', 'title', 'alt'].forEach(function (a) { var v = node.getAttribute(a); if (v) { var n = tr(v); if (n !== v) node.setAttribute(a, n) } });
     for (var c = node.firstChild; c; c = c.nextSibling) walk(c);
   }
-  function run() { busy = true; try { shamsiCells(document); walk(document.body) } finally { busy = false } }
+  function run() { busy = true; try { shamsiHeaders(); shamsiCells(document); walk(document.body) } finally { busy = false } }
   root.lang = LANG; if (FA) { var fst = document.createElement('style'); fst.textContent = 'body{font-family:Vazirmatn,system-ui,sans-serif!important}body *{font-family:inherit}code,kbd,pre,[class*=mono]{font-family:ui-monospace,Menlo,monospace!important}'; document.head.appendChild(fst) }
   var mo = new MutationObserver(function (ms) {
     if (busy) return; busy = true;
-    try { if (JAL) shamsiCells(document); ms.forEach(function (m) { if (m.type === 'characterData') walk(m.target); else if (m.type === 'attributes') walk(m.target); else m.addedNodes.forEach(walk) }) } finally { busy = false }
+    try { if (JAL) { shamsiHeaders(); shamsiCells(document); } ms.forEach(function (m) { if (m.type === 'characterData') walk(m.target); else if (m.type === 'attributes') walk(m.target); else m.addedNodes.forEach(walk) }) } finally { busy = false }
   });
   function start() { run(); fit(); mo.observe(document.body, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ['placeholder', 'aria-label', 'title', 'alt'] }); setTimeout(fit, 600); addEventListener('resize', fit) }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();

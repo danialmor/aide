@@ -68,7 +68,7 @@
   <script src="estadia.js"></script>
   <script>
     Estadia(document.querySelector('[data-estadia]'), {
-      hoy: '2026-11-09',
+      hoy: (function () { var d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0') })(),   // AIDE: real today
       meses: 2,
       abierto: true,             // en la demo el selector se ve abierto desde el principio
       cierraAlAplicar: false,
@@ -77,6 +77,6 @@
       },
     });
   </script>
-<script src="../fa.js?v=12"></script>
+<script src="../fa.js?v=13"></script>
 </body>
 </html>

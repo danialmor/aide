@@ -88,7 +88,7 @@
   }
 
   function Turno(raiz, opciones) {
-    const o = Object.assign({ hoy: '2026-01-01', duracion: 30, horas: () => [], inicial: null, zona: 'America/Santiago', alReservar: null, alAgregar: null }, opciones);
+    const o = Object.assign({ hoy: '2026-01-01', duracion: 30, horas: () => [], inicial: null, zona: (Intl.DateTimeFormat().resolvedOptions().timeZone || 'Asia/Tehran'), alReservar: null, alAgregar: null }, opciones);
     const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
     const HOY = leeISO(o.hoy);
     const $ = s => raiz.querySelector(s);

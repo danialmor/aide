@@ -201,9 +201,9 @@
 
   <script src="recurrencia.js"></script>
   <script>Recurrencia(document.querySelector('[data-recurrencia]'), {
-    hoy: [2026, 9, 14],      // año, mes (0 = enero) y día de «hoy»
-    ahora: [8, 15]           // hora y minutos de «ahora»: hoy cuenta solo si el aviso es más tarde
+    hoy: [new Date().getFullYear(), new Date().getMonth(), new Date().getDate()],   // AIDE: real today
+    ahora: [new Date().getHours(), new Date().getMinutes()]           // hora y minutos de «ahora»: hoy cuenta solo si el aviso es más tarde
   });</script>
-<script src="../fa.js?v=12"></script>
+<script src="../fa.js?v=13"></script>
 </body>
 </html>

@@ -66,8 +66,10 @@
   const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
 
   /* ── el mes y sus eventos de ejemplo ─────────────────────────────────────────── */
-  const BASE = diaNum(2026, 10, 1) - 1;       // el día 1 de octubre es BASE + 1; el 0 es el 30 de septiembre y el 32, el 1 de noviembre
-  const HOY = BASE + 14;
+  const __t = new Date(), __Y = __t.getFullYear(), __M = __t.getMonth() + 1, __N = new Date(__Y, __M, 0).getDate();   // AIDE: real month
+  const BASE = diaNum(__Y, __M, 1) - 1;
+  try { var __h1 = document.querySelector('.lu-cab h1, [data-lunario] h1, h1'); if (__h1) __h1.innerHTML = MESES[__M - 1].replace(/^./, c => c.toUpperCase()) + ' <span>' + __Y + '</span>'; } catch (e) { }       // el día 1 de octubre es BASE + 1; el 0 es el 30 de septiembre y el 32, el 1 de noviembre
+  const HOY = BASE + __t.getDate();
   const CATS = { o: 'Obra', t: 'Taller', a: 'Gestión', u: 'Plazo' };
   /* [título, categoría, primer día, último día, hora] — sin hora: todo el día; con hora: un evento de ese momento */
   const DATOS = [
@@ -148,7 +150,7 @@
     function monta() {
       segEls.forEach(e => e.remove()); masEls.forEach(e => e.remove());
       semanasEl.textContent = ''; nombresEl.textContent = '';
-      const primero = BASE + 1, ultimo = BASE + 31;
+      const primero = BASE + 1, ultimo = BASE + __N;
       gs = primero - ((diaSem(primero) - fd + 7) % 7);
       const n = Math.ceil((ultimo - gs + 1) / 7);
       ge = gs + n * 7 - 1;

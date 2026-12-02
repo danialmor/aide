@@ -45,7 +45,7 @@
 (function () {
   'use strict';
 
-  const ANIO = 2026, HOY = [9, 14], AHORA = 10 + 40 / 60;     // «hoy»: miércoles 14 de octubre, 10:40
+  const __t = new Date(), ANIO = __t.getFullYear(), HOY = [__t.getMonth(), __t.getDate()], AHORA = __t.getHours() + __t.getMinutes() / 60;   // AIDE: real today     // «hoy»: miércoles 14 de octubre, 10:40
   const MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
   const MESES_C = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
   const DIAS_C = ['lun', 'mar', 'mié', 'jue', 'vie', 'sáb', 'dom'], DIAS_L = ['lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado', 'domingo'], INI = ['L', 'M', 'X', 'J', 'V', 'S', 'D'];

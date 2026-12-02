@@ -265,7 +265,8 @@
      La escena
      ===================================================================== */
   function Rueda(raiz, opciones) {
-    const o = Object.assign({ hoy: [2026, 10, 13], inicial: [2026, 10, 14], desde: 2024, hasta: 2040, reinicio: +raiz.dataset.reinicio || 0, alFijar: null }, opciones);
+    const __t = new Date(), __h = [__t.getFullYear(), __t.getMonth() + 1, __t.getDate()];   // AIDE: real today
+    const o = Object.assign({ hoy: __h, inicial: __h.slice(), desde: 2024, hasta: 2040, reinicio: +raiz.dataset.reinicio || 0, alFijar: null }, opciones);
     const $ = s => raiz.querySelector(s);
     const tarjeta = $('.rd-tarjeta'), banda = $('.rd-banda'), btn = $('[data-fijar]'), btnTxt = $('[data-fijar-txt]');
     const cuerpo = $('[data-cal-cuerpo]'), sel = $('.rd-cal-sel'), calTit = $('[data-cal-tit]');

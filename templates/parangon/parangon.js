@@ -169,7 +169,7 @@
      El componente
      ===================================================================== */
   function Parangon(raiz, opciones) {
-    const op = Object.assign({ hoy: raiz.dataset.hoy || '2026-11-18', autoReinicia: false, valor: null, alAplicar: null }, opciones || {});
+    const op = Object.assign({ hoy: raiz.dataset.hoy || (function () { var d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0') })(), autoReinicia: false, valor: null, alAplicar: null }, opciones || {});
     const HOY = parsea(op.hoy);
     const valor = op.valor || valorEjemplo(HOY);
     const $ = s => raiz.querySelector(s);

@@ -80,7 +80,7 @@
     { id: 'hospedaje', nombre: 'Hospedaje', icono: 'servidor', tono: 'durazno', dia: 23, imp: 15 },
     { id: 'dominio', nombre: 'Dominio', icono: 'globo', tono: 'lila', dia: 28, imp: 4.5 },
   ];
-  const MES = { nombre: 'Octubre', anio: 2026, dias: 31, primer: 3, hoy: 14 };
+  const MES = (function () { var t = new Date(), N = ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre']; return { nombre: N[t.getMonth()], anio: t.getFullYear(), dias: new Date(t.getFullYear(), t.getMonth() + 1, 0).getDate(), primer: (new Date(t.getFullYear(), t.getMonth(), 1).getDay() + 6) % 7, hoy: t.getDate() } })();   // AIDE: real month
 
   /* =====================================================================
      Las cifras que ruedan

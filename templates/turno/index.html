@@ -62,7 +62,7 @@
     </div>
   </main>
 
-  <script src="turno.js"></script>
+  <script src="turno.js?v=2"></script>
   <script>
     // horas libres de ejemplo: algunas a mano y, para el resto, un patrón que cambia de un día a otro
     const ejemplo = {
@@ -80,7 +80,7 @@
     const jornada = ['09:00', '09:30', '10:00', '10:30', '11:00', '11:30', '12:00', '15:00', '15:30', '16:00', '16:30', '17:00'];
 
     Turno(document.querySelector('[data-turno]'), {
-      hoy: '2026-11-09',
+      hoy: (function () { var d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0') })(),   // AIDE: real today
       duracion: 30,
       horas: (fecha, { semana }) => {
         if (fecha in ejemplo) return ejemplo[fecha];
@@ -93,6 +93,6 @@
       },
     });
   </script>
-<script src="../fa.js?v=12"></script>
+<script src="../fa.js?v=13"></script>
 </body>
 </html>

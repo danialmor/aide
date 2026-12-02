@@ -114,7 +114,7 @@
   }
 
   function Franjas(raiz, opciones) {
-    const o = Object.assign({ abre: 8, cierra: 20, ahora: [2, 11 * 60 + 10], inicial: DIAS_INICIO, alCambiar: null }, opciones || {});
+    const o = Object.assign({ abre: 8, cierra: 20, ahora: [(new Date().getDay() + 6) % 7, new Date().getHours() * 60 + new Date().getMinutes()], inicial: DIAS_INICIO, alCambiar: null }, opciones || {});
     const N = (o.cierra - o.abre) * 2;
     const celdaMin = f => o.abre * 60 + f * 30;                     // minuto del día de una fila (o de su borde superior)
     const cel = Array.from({ length: 7 }, () => new Uint8Array(N));
