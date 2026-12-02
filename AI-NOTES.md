@@ -104,3 +104,6 @@ the design decisions and anything that speeds up the next session.**
 - Wheel fix v2: listener now on `window` (capture) and matches `.side .nav` via `closest`, so it survives the nav being rebuilt.
 - One control standard: `--ctl-h: 38px`, `--ctl-fs: 13px`, `--ctl-shadow`; applied to top bar, page action buttons
   (`.topbar .btn`), quick-add input, and the board's Reset / Saved pills (`.ac-acciones`). CSS block "One control standard".
+- Settings → Appearance: the Settings card (sintonia) now sits in the start corner and the tab list sits beside it
+  (`.aide-look-grid`, both 580px tall; stacks under 1100px). Tab list redesigned in `js/customizable-tabs.js`:
+  38px pill rows with switch toggles, count badge, short intro, "نمایش همه". Rows wrap in a responsive grid.

@@ -99,28 +99,51 @@
     }
     renderRows();
     const style = h('style', null, `
-      .aide-custom-tabs-card{margin-top:14px}
-      .aide-custom-tabs-intro{color:var(--soft);font-size:13px;line-height:1.8;margin:0 0 12px}
-      .aide-custom-tabs-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-      .aide-custom-tab-row{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:58px;padding:10px 12px;border:1px solid var(--line);border-radius:15px;background:var(--canvas);cursor:pointer}
-      .aide-custom-tab-name{display:grid;gap:2px;font-weight:650}
-      .aide-custom-tab-name small{font-size:11px;font-weight:500;color:var(--faint);direction:ltr;text-align:right}
-      .aide-custom-tab-row input{width:19px;height:19px;accent-color:var(--accent);flex:none}
-      @media(max-width:600px){.aide-custom-tabs-list{grid-template-columns:1fr}.aide-custom-tab-row{min-height:54px}}
+      .aide-custom-tabs-card{display:flex;flex-direction:column;min-height:0;padding:20px !important;border-radius:28px !important}
+      .aide-ct-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:4px}
+      .aide-ct-head h3{margin:0;font-size:17px}
+      .aide-ct-count{font-size:12px;font-weight:700;color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,transparent);padding:4px 10px;border-radius:999px;white-space:nowrap}
+      .aide-custom-tabs-intro{color:var(--soft);font-size:12px;line-height:1.7;margin:0 0 12px}
+      .aide-custom-tabs-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px;overflow:auto;min-height:0;flex:1;align-content:start;padding:2px}
+      .aide-custom-tab-row{position:relative;display:flex;align-items:center;justify-content:space-between;gap:8px;height:38px;padding:0 12px;border-radius:999px;background:var(--canvas);box-shadow:0 1px 0 var(--rim) inset,0 6px 16px -14px var(--shadow-soft);cursor:pointer;font-size:13px;font-weight:600;transition:background .15s,color .15s,opacity .15s}
+      .aide-custom-tab-row:has(input:not(:checked)){opacity:.55}
+      .aide-custom-tab-row:has(input:checked){background:var(--paper)}
+      .aide-custom-tab-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+      .aide-custom-tab-name small{display:none}
+      .aide-custom-tab-row input{appearance:none;-webkit-appearance:none;flex:none;width:30px;height:18px;border-radius:999px;background:var(--line);position:relative;cursor:pointer;transition:background .15s;margin:0}
+      .aide-custom-tab-row input::after{content:"";position:absolute;top:2px;inset-inline-start:2px;width:14px;height:14px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:inset-inline-start .18s}
+      .aide-custom-tab-row input:checked{background:var(--accent)}
+      .aide-custom-tab-row input:checked::after{inset-inline-start:14px}
+      .aide-custom-tab-row input:disabled{opacity:.6;cursor:not-allowed}
+      .aide-ct-foot{display:flex;justify-content:flex-end;gap:8px;margin-top:12px}
+      .aide-look-grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(300px,1fr);gap:16px;align-items:stretch}
+      .aide-look-grid > .sn-escena{min-height:0 !important;width:100% !important;margin:0 !important;padding:0 !important}
+      .aide-look-grid > .sn-escena{display:block !important}
+      .aide-look-grid .sn-ventana{width:100% !important;margin:0 !important;height:580px}
+      .aide-look-grid > .aide-custom-tabs-card{margin:0 !important;height:580px;box-sizing:border-box}
+      @media(max-width:1100px){.aide-look-grid{grid-template-columns:1fr}.aide-look-grid > .aide-custom-tabs-card{height:auto}}
+      @media(max-width:600px){.aide-custom-tabs-list{grid-template-columns:1fr 1fr}}
     `);
+    const count = h('span', { class: 'aide-ct-count' });
+    const updCount = () => { const all = list.querySelectorAll('input'), on = list.querySelectorAll('input:checked'); count.textContent = on.length + ' / ' + all.length; };
+    list.addEventListener('change', () => setTimeout(updCount, 0)); updCount();
     const card = h('section', { class: 'card aide-custom-tabs-card' },
-      h('h3', null, 'سفارشی‌سازی تب‌ها'),
-      h('p', { class: 'aide-custom-tabs-intro' }, 'با فعال یا غیرفعال کردن تیک هر بخش، نمایش آن در منوی کناری، نوار پایین موبایل و فهرست «بیشتر» کنترل می‌شود. این تغییر فقط نمایش را مدیریت می‌کند و اطلاعات بخش را حذف نمی‌کند. تنظیمات برای همین حساب کاربری به‌صورت آنلاین ذخیره می‌شود.'),
+      h('div', { class: 'aide-ct-head' }, h('h3', null, 'تب‌های منو'), count),
+      h('p', { class: 'aide-custom-tabs-intro' }, 'روشن یا خاموش کنید تا تب در منو دیده شود. اطلاعات بخش حذف نمی‌شود.'),
       list,
-      h('div', { class: 'row wrap', style: { marginTop: '12px', justifyContent: 'flex-end' } },
+      h('div', { class: 'aide-ct-foot' },
         h('button', { type: 'button', class: 'btn sm', onClick: () => {
           A.settings().hiddenSections = [];
           A.save('settings');
           A.rebuild();
           applyVisibility();
+          renderRows(); updCount();
           if (A.toast) A.toast('همه بخش‌های مجاز فعال شدند.');
-        } }, 'نمایش همه بخش‌ها')));
-    root.append(style, card);
+        } }, 'نمایش همه')));
+    root.append(style);
+    const scene = root.querySelector(':scope > .sn-escena, :scope > [data-sintonia]');
+    if (scene) { const grid = h('div', { class: 'aide-look-grid' }); scene.replaceWith(grid); grid.append(scene, card); }
+    else root.append(card);
     setTimeout(applyVisibility, 0);
   };
 
