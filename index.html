@@ -3819,7 +3819,12 @@ select { background-color: var(--paper); color: var(--ink); }
   const avUI = { dur: 30 };
   A.views.availability = {
     title: 'Availability', sub: 'Visiting hours and real free windows',
-    actions: () => [h('button', { class: 'btn', type: 'button', onClick: () => E.edit(null, { cat: 'away', allDay: true, title: 'Out of office' }) }, A.ico('calendar'), 'Block dates')],
+    actions: () => { const av = A.db.data.avail, preset = fn => { fn(); A.save('avail'); A.route(); }, range = (a, b) => { const o = []; for (let i = a * 2; i < b * 2; i++) o.push(i); return o; };
+      return [
+        h('button', { class: 'btn', type: 'button', onClick: () => preset(() => { for (let d = 0; d < 5; d++) av[d] = range(10, 12).concat(range(14, 16)); av[5] = []; av[6] = []; }) }, 'Weekdays 10–12 & 14–16'),
+        h('button', { class: 'btn', type: 'button', onClick: () => preset(() => { const m = (av[0] || []).slice(); for (let d = 1; d < 5; d++) av[d] = m.slice(); }) }, 'Copy Monday → Fri'),
+        h('button', { class: 'btn danger', type: 'button', onClick: () => { if (confirm(A.isFa && A.isFa() ? 'همه‌ی ساعت‌های ملاقات پاک شود؟' : 'Clear all visiting hours?')) preset(() => { A.db.data.avail = {}; }); } }, 'Clear all'),
+        h('button', { class: 'btn', type: 'button', onClick: () => E.edit(null, { cat: 'away', allDay: true, title: 'Out of office' }) }, A.ico('calendar'), 'Block dates')]; },
     render(root) {
       const S = A.settings(), av = A.db.data.avail, ws = S.weekStart, H0 = Math.min(S.dayStart, 12), H1 = Math.max(S.dayEnd, H0 + 4), rows = (H1 - H0) * 2;
       const order = Array.from({ length: 7 }, (_, i) => (ws + i) % 7), on = (dw, i) => (av[dw] || []).includes(i), rh = innerWidth >= 900 ? Math.max(13, Math.min(22, Math.floor((innerHeight - 250) / (rows + 1)))) : 22;
@@ -3847,7 +3852,7 @@ select { background-color: var(--paper); color: var(--ink); }
       const copyBtn = h('button', { class: 'btn sm', type: 'button' }, A.ico('copy'), 'Copy 6 times');
       const away = E.expand(D.today(), D.today() + 120).filter(o => o.allDay && (o.cat === 'away' || o.cat === 'travel'));
       root.append(h('div', { class: 'grid', style: { gridTemplateColumns: 'minmax(0,1.15fr) minmax(0,1fr)', alignItems: 'start' }, id: 'avgrid' },
-        h('div', { class: 'card' }, h('h3', null, 'Weekly visiting hours'), h('p', { class: 'note', style: { marginBottom: '10px' } }, 'Drag across the grid to mark the hours the executive can receive visitors and meetings. Each cell is 30 minutes.'), tools, grid),
+        h('div', { class: 'card' }, h('h3', { title: 'Drag across the grid to mark the hours the executive can receive visitors and meetings. Each cell is 30 minutes.' }, 'Weekly visiting hours'), grid),
         h('div', { class: 'stack' },
           h('div', { class: 'card' }, h('h3', null, 'Free windows', h('span', { class: 'grow' }), dur, copyBtn), h('p', { class: 'note', style: { marginBottom: '10px' } }, 'Visiting hours minus the schedule, with a ' + (S.buffer == null ? 10 : S.buffer) + '-minute buffer. Days marked out of office are skipped.'), slotsBox),
           h('div', { class: 'card' }, h('h3', null, 'Away & blocked days'), away.length ? h('div', { class: 'stack' }, away.slice(0, 8).map(o => h('button', { type: 'button', class: 'ev-chip', style: A.catStyle(o.cat), onClick: () => E.edit(o.ev) }, h('span', { class: 'grow' }, h('span', { class: 't', dir: 'auto' }, o.title), h('small', null, D.mid(o.day)))))) : h('p', { class: 'muted small' }, 'No upcoming travel or out-of-office days.')))));
@@ -7959,7 +7964,7 @@ window.AidePalettes = [{"id":"acomodo","name":"Acomodo","light":{"ac-crema":"#fa
   <script src="./js/template-frames.js?v=5"></script>
   <script src="./js/customizable-tabs.js?v=7"></script>
   <script src="./js/settings-tabs.js?v=2"></script>
-  <script src="./js/global-fixes.js?v=5"></script>
+  <script src="./js/global-fixes.js?v=6"></script>
   <script>
     Aide.boot();
   </script>

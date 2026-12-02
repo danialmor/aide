@@ -44,8 +44,8 @@
       root.querySelectorAll(HINTS).forEach(el => {
         if (el.__aideHint) return; el.__aideHint = 1;
         const txt = (el.textContent || '').trim(); el.style.setProperty('display', 'none', 'important');
-        const host = el.closest('.line,section,header,.card,main,[class*="-cab"]') || el.parentElement;
-        if (host && txt) host.dataset.aideTip = ((host.dataset.aideTip ? host.dataset.aideTip + '\n' : '') + txt).slice(0, 600);
+        const host = el.closest('.topbar,.line,section,header,.card,[class*="-cab"]') || el.parentElement;   // never <main>: it lives across pages
+        if (host && txt) host.dataset.aideTip = (host.dataset.aideTip && host.dataset.aideTip.indexOf(txt) < 0 ? host.dataset.aideTip + '\n' + txt : txt).slice(0, 600);
       });
     }
     sweep(doc);
