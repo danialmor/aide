@@ -3,7 +3,7 @@
    2) Today: the board header (hint + Reset/Saved) sits in the page top bar, in the empty space beside the title. */
 (function () {
   'use strict';
-  const RX = /[۰-۹٠-٩]/g;
+  const RX = /[\u06F0-\u06F9\u0660-\u0669]/, RXG = /[\u06F0-\u06F9\u0660-\u0669]/g;
   const conv = c => String(c.charCodeAt(0) - (c.charCodeAt(0) >= 0x6F0 ? 0x6F0 : 0x660));
   const fixStr = s => s.replace(RXG, conv);
   function walk(node) {
